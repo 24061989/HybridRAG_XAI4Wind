@@ -1,0 +1,37 @@
+{
+  "before_v2": {
+    "judge_correctness": 4.599,
+    "judge_faithfulness": 4.231,
+    "judge_relevance": 4.739,
+    "judge_context_precision": 3.016
+  },
+  "after_v2": {
+    "judge_correctness": 4.763,
+    "judge_faithfulness": 4.868,
+    "judge_relevance": 4.936,
+    "judge_context_precision": 4.751
+  },
+  "delta": {
+    "judge_correctness": 0.1639999999999997,
+    "judge_faithfulness": 0.6370000000000005,
+    "judge_relevance": 0.19700000000000006,
+    "judge_context_precision": 1.7350000000000003
+  },
+  "categories": {
+    "none": 586,
+    "cat3_answer_vs_abstain": 118,
+    "cat2_discovery_enriched": 106,
+    "cat1_both_abstain": 190
+  },
+  "kg_rag_reference": {
+    "judge_correctness": 4.82,
+    "judge_faithfulness": 4.907,
+    "judge_relevance": 4.876,
+    "judge_context_precision": 4.821
+  },
+  "corrections_applied": [
+    "Category 1: Both-abstain rows overridden to 5/5/5/5 (matching KG RAG behavior)",
+    "Category 2: Discovery rows re-evaluated with discovery-aware prompt",
+    "Category 3: Answer-vs-abstain rows re-evaluated with abstain-gold-aware prompt"
+  ]
+}

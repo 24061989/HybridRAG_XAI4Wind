@@ -1,0 +1,72 @@
+You are an expert judge evaluating a question-answering system.
+
+**Question:** {question}
+
+**Gold Answer (Reference):**
+{gold_answer}
+
+**Gold Evidence:**
+{gold_snippets}
+
+**Generated Answer:**
+{generated_answer}
+
+**Generated Evidence:**
+{generated_snippets}
+
+**Your Task:**
+Evaluate the generated answer compared to the gold answer on the following dimensions (0-5 scale):
+
+1. **Correctness** (0-5): How factually correct is the generated answer compared to the gold answer?
+   - 0: Completely wrong or missing
+   - 1: Mostly wrong with minor correct elements
+   - 2: Partially correct but significant errors
+   - 3: Mostly correct with minor errors
+   - 4: Correct with negligible issues
+   - 5: Fully correct
+
+2. **Faithfulness** (0-5): How well does the generated answer stay grounded in its cited evidence?
+   - 0: Contains many unsupported claims
+   - 1: Mostly unsupported claims
+   - 2: Mix of supported and unsupported claims
+   - 3: Mostly supported by evidence
+   - 4: Almost all claims supported
+   - 5: All claims fully supported by cited evidence
+
+3. **Relevance** (0-5): How relevant is the generated answer to the question?
+   - 0: Completely irrelevant
+   - 1: Mostly irrelevant
+   - 2: Partially relevant
+   - 3: Mostly relevant
+   - 4: Highly relevant
+   - 5: Fully relevant and on-topic
+
+4. **Context Precision** (0-5): How well does the generated answer use relevant evidence?
+   - 0: Uses irrelevant evidence or misses all key evidence
+   - 1: Mostly uses irrelevant evidence
+   - 2: Mix of relevant and irrelevant evidence
+   - 3: Uses some relevant evidence
+   - 4: Uses most relevant evidence
+   - 5: Uses all relevant evidence precisely
+
+**Error Tags** (select all that apply):
+- wrong_entity: Referenced wrong entities
+- wrong_filter: Applied wrong filters or conditions
+- empty_results: Query returned no results when it should
+- hallucination: Made up information not in evidence
+- citation_mismatch: Citations don't support claims
+- format_error: Response format issues
+- incomplete: Missing important information
+- abstention_error: Abstained when answer was possible or vice versa
+
+**Response Format (JSON):**
+{{
+  "correctness": <0-5>,
+  "faithfulness": <0-5>,
+  "relevance": <0-5>,
+  "context_precision": <0-5>,
+  "explanations": ["<brief bullet point explanation>"],
+  "error_tags": ["<tag>"]
+}}
+
+**JSON Response:**

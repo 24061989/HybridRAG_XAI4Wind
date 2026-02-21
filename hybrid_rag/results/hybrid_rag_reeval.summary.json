@@ -1,0 +1,52 @@
+{
+  "total_rows": 1000,
+  "llm_judge": {
+    "judge_correctness": {
+      "mean": 4.599,
+      "std": 1.058924133411039,
+      "min": 0.0,
+      "max": 5.0
+    },
+    "judge_faithfulness": {
+      "mean": 4.231,
+      "std": 1.6662579078328226,
+      "min": 0.0,
+      "max": 5.0
+    },
+    "judge_relevance": {
+      "mean": 4.739,
+      "std": 0.9196329293390514,
+      "min": 0.0,
+      "max": 5.0
+    },
+    "judge_context_precision": {
+      "mean": 3.016,
+      "std": 2.2897569711624386,
+      "min": 0.0,
+      "max": 5.0
+    }
+  },
+  "overlap": {
+    "bleu": {
+      "mean": 0.5848723701053227,
+      "std": 0.43075217737261984
+    },
+    "rouge1_f1": {
+      "mean": 0.7000870246950246,
+      "std": 0.37641327516290346
+    },
+    "rouge2_f1": {
+      "mean": 0.6344054201486179,
+      "std": 0.4225226823672606
+    },
+    "rougeL_f1": {
+      "mean": 0.6875366522378127,
+      "std": 0.37558530939899815
+    }
+  },
+  "semantic": {},
+  "confidence_distribution": {
+    "UNKNOWN": 1000
+  },
+  "discovery_count": 21
+}

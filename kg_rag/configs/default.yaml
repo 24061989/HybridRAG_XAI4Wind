@@ -1,0 +1,85 @@
+# NL2Cypher Evaluation Pipeline Configuration
+# All paths are relative to the project root (kg_rag/) unless noted.
+# Override with environment variables where supported.
+
+# Pipeline Run Mode Configuration
+pipeline:
+  # Run modes:
+  # - "full_pipeline": Complete execution (Cypher generation -> Neo4j -> normalization -> answers -> evaluation)
+  # - "from_results_csv": Load existing results, regenerate answers from stored context, rerun evaluations (NO Neo4j)
+  # - "regen_answers_only": Regenerate answers only, skip evaluations
+  run_mode: "full_pipeline"
+
+  # For from_results_csv mode — update these paths if re-running from saved results
+  input_results_csv_path: "runs/run_001/results_full.csv"
+  output_results_csv_path: "runs/run_001/results_full_regen.csv"
+  overwrite: false
+  rerun_evaluations: true
+  regenerate_cypher: false
+
+# Snippet Generation Settings
+snippet_generation:
+  max_properties_per_node: 8      # Maximum properties to include per node
+  max_string_length: 300          # Maximum length for string values (truncated with ...)
+  max_list_items: 5               # Maximum list items to show (rest shown as "... N more")
+  include_null_properties: true   # Whether to include null properties in snippets
+
+# Neo4j Configuration
+# Override password with NEO4J_PASSWORD environment variable (do NOT commit passwords)
+neo4j:
+  uri: "bolt://localhost:7687"
+  username: "neo4j"
+  password: ""            # Set via NEO4J_PASSWORD env var or .env file
+  database: "neo4j"
+  timeout: 30             # Query timeout in seconds
+
+# OpenAI LLM Configuration
+# Supported models: gpt-4, gpt-4-turbo, gpt-4o, gpt-3.5-turbo
+llm_model: "gpt-4-turbo"
+temperature: 0.0          # For deterministic results
+max_tokens: 2000          # Maximum tokens in LLM response
+# openai_api_key: null    # If not set, uses OPENAI_API_KEY environment variable
+
+# Cypher Generation Settings
+cypher_generation:
+  method: "rulebased"     # "llm" or "rulebased" — choose generation method
+  default_limit: 50
+  enforce_limit: false    # Don't auto-add LIMIT to all queries
+  use_explain: false      # Whether to use EXPLAIN for sanity check
+  force_limit_on_expected: false
+
+  # Rule-based specific settings
+  rulebased:
+    kg_json_path: "../data/CompleteKG_XAI4Wind_v1.json"   # Path to KG JSON for schema indexing
+    similarity_threshold: 0.70                             # Threshold for semantic matching (0-1)
+
+# Result Parsing Settings
+result_parsing:
+  max_snippet_length: 500  # Maximum length for snippet text
+
+# Prompt Templates (paths relative to kg_rag/ root)
+prompts:
+  cypher_generation: "prompts/cypher_generation.txt"
+  answer_generation: "prompts/answer_generation.txt"
+  judge: "prompts/judge.txt"
+  attribution: null         # Uses built-in default if null
+
+# Output Settings
+output_dir: "runs/run_001"
+checkpoint_batch_size: 5   # Save checkpoint every N rows
+
+# Guardrails — prevents write/destructive Cypher operations
+guardrails:
+  blocked_keywords:
+    - CREATE
+    - MERGE
+    - DELETE
+    - SET
+    - REMOVE
+    - DROP
+    - DETACH
+  blocked_calls:
+    - apoc.
+    - db.
+    - dbms.
+  allowed_procedures: []   # Whitelist of allowed CALL procedures

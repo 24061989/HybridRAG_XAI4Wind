@@ -1,475 +1,512 @@
-# NL2Cypher Pipeline
+# NL2Cypher Evaluation Pipeline
 
-A production-ready, schema-driven Natural Language to Cypher conversion pipeline with integrated repair loop capabilities.
+A comprehensive, production-ready evaluation pipeline for Natural Language to Cypher (NL2Cypher) systems. This pipeline generates Cypher queries from natural language questions, executes them against a Neo4j database, and evaluates the results using multiple metrics including LLM-as-judge, attribution quality, overlap metrics, and semantic similarity.
 
-## Overview
+## Features
 
-This pipeline converts natural language questions into Cypher queries for Neo4j, using:
-
-- **LLM-based dynamic planning** - No hardcoded classification rules; all query planning is done by GPT-4
-- **Schema-driven generation** - All Cypher queries use only labels, relationships, and properties from the schema
-- **Intelligent repair loop** - Automatically fixes failed queries using multiple strategies
-- **Pluggable schema adapters** - Support for different schema formats (NeoConverse-style, full graph exports)
-
-### Key Features
-
-1. **Dynamic Query Planning**: LLM analyzes questions against schema context to determine query type, relevant labels, and entity strings
-2. **Schema Validation**: All generated Cypher is validated against the schema before execution
-3. **Repair Strategies**:
-   - Repeated Pattern Detection (anti-loop protection)
-   - Unlabeled-Target Fallback (removes label constraints when needed)
-   - Concept-Family Coverage Lock (ensures results match expected types)
-4. **Configuration-driven**: All behavior controlled via YAML configuration
-
-## Installation
-
-### Requirements
-
-- Python 3.9+
-- Neo4j database (for execution)
-- OpenAI API key
-
-### Setup
-
-```bash
-# Clone or copy the repository
-cd nl2cypher_pipeline
-
-# Install dependencies
-pip install -e .
-
-# Or with requirements
-pip install openai neo4j pyyaml pydantic python-dotenv pytest
-```
-
-### Environment Variables
-
-Create a `.env` file or export these variables:
-
-```bash
-export OPENAI_API_KEY="sk-..."
-export NEO4J_URI="bolt://localhost:7687"
-export NEO4J_USER="neo4j"
-export NEO4J_PASSWORD="your-password"
-```
-
-## Configuration
-
-Configuration is done via YAML files. See `configs/` for examples.
-
-### Configuration Schema
-
-```yaml
-llm:
-  api_key: ${OPENAI_API_KEY}     # Can use env vars with ${VAR} syntax
-  model: gpt-4o                   # LLM model to use
-  temperature: 0.0                # Lower = more deterministic
-  max_tokens: 4096                # Max response tokens
-
-neo4j:
-  uri: ${NEO4J_URI:-bolt://localhost:7687}  # Supports default values
-  user: ${NEO4J_USER:-neo4j}
-  password: ${NEO4J_PASSWORD}
-
-schema:
-  source: schema_file             # "schema_file" or "neo4j_export"
-  path: /path/to/schema.json      # Path to schema/export file
-
-pipeline:
-  max_retries: 3                  # Max LLM retries
-  query_limit: 100                # Default LIMIT for queries
-  timeout: 30                     # Neo4j query timeout (seconds)
-
-repair:
-  enable_repeated_pattern_detection: true   # Anti-loop protection
-  enable_unlabeled_target_fallback: true    # Remove labels on failure
-  enable_concept_family_lock: true          # Validate result types
-  max_repair_attempts: 5                    # Max repair iterations
-```
-
-### Schema Sources
-
-#### 1. Schema File (`schema_file`)
-
-NeoConverse-style JSON format:
-
-```json
-[{
-  "schema": [
-    {
-      "relationship": "AFFECTS",
-      "source": {"label": ["Alarm"], "properties": ["alarm_no", "description"]},
-      "target": {"label": ["Component"], "properties": ["name"]}
-    }
-  ]
-}]
-```
-
-#### 2. Graph Export (`neo4j_export`)
-
-Full graph export format:
-
-```json
-[
-  {"type": "node", "id": "1", "labels": ["Alarm"], "properties": {"alarm_no": 101}},
-  {"type": "relationship", "label": "AFFECTS", "start": {"id": "1", "labels": ["Alarm"]}, "end": {"id": "2", "labels": ["Component"]}}
-]
-```
-
-## Usage
-
-### CLI Interface
-
-```bash
-# Run a query
-python -m src.cli run --config configs/wind_turbine_export.yaml \
-    --question "What alarms affect the Yaw System?"
-
-# Validate configuration
-python -m src.cli validate --config configs/wind_turbine_export.yaml
-
-# Test Neo4j connection
-python -m src.cli test-connection --config configs/wind_turbine_export.yaml
-
-# Verbose output
-python -m src.cli run -v --config configs/wind_turbine_export.yaml \
-    --question "What alarms affect the Yaw System?"
-
-# Save output to file
-python -m src.cli run --config configs/wind_turbine_export.yaml \
-    --question "What alarms affect the Yaw System?" \
-    --output result.json
-```
-
-### Batch Processing
-
-Process multiple questions from a CSV file in one command:
-
-```bash
-# Basic batch processing
-python -m src.cli batch \
-    --config configs/wind_turbine_export.yaml \
-    --input questions.csv \
-    --output results.csv
-
-# Process only first 5 questions (for testing)
-python -m src.cli batch \
-    --config configs/wind_turbine_export.yaml \
-    --input questions.csv \
-    --output results.csv \
-    --limit 5
-
-# With verbose output
-python -m src.cli batch -v \
-    --config configs/wind_turbine_export.yaml \
-    --input questions.csv \
-    --output results.csv
-
-# Custom question column name
-python -m src.cli batch \
-    --config configs/wind_turbine_export.yaml \
-    --input queries.csv \
-    --output results.csv \
-    --question-column "nl_query"
-```
-
-#### Input CSV Format
-
-The input CSV must have a column containing the questions (default: `question`):
-
-```csv
-question,category,priority
-What alarms affect the Yaw System?,alarms,high
-Show all preventive actions for Pitch System,actions,medium
-What fault events affect the Transformer?,faults,high
-```
-
-#### Output CSV Format
-
-The output CSV preserves all original columns and adds:
-
-| Column | Description |
-|--------|-------------|
-| `final_cypher` | The final generated Cypher query |
-| `record_count` | Number of records returned |
-| `success` | Boolean (True/False) |
-| `attempts` | Number of attempts made |
-| `failure_reasons` | Semicolon-separated list of failure reasons |
-| `execution_time_ms` | Processing time in milliseconds |
-| `matched_labels` | Labels matched from schema |
-| `matched_relationships` | Relationships matched |
-| `query_type` | Type of query (lookup, neighborhood, etc.) |
-| `concept_families` | Concept families identified |
-| `error_message` | Error message if processing failed |
-
-#### Batch Processing Summary
-
-After processing, a summary is displayed:
-
-```
-============================================================
-BATCH PROCESSING SUMMARY
-============================================================
-Total questions processed: 50
-Successful queries:        42 (84.0%)
-Failed queries:            8 (16.0%)
-Average execution time:    1523.45 ms
-Total execution time:      76.17 s
-
-Failure breakdown:
-  - empty_result: 5
-  - syntax_error: 2
-  - timeout: 1
-============================================================
-```
-
-### Output Format
-
-```json
-{
-  "question": "What alarms affect the Yaw System?",
-  "success": true,
-  "final_cypher": "MATCH (n)-[:AFFECTS]-(p {name: \"Yaw System\"}) RETURN n LIMIT 100",
-  "records": [...],
-  "record_count": 14,
-  "attempts": [
-    {
-      "attempt": 1,
-      "cypher": "MATCH (n:Alarm)-[:AFFECTS]-(p:Component {name: \"Yaw System\"}) RETURN n",
-      "status": "empty_result",
-      "reason": "Query returned no results",
-      "strategy": "initial"
-    },
-    {
-      "attempt": 2,
-      "cypher": "MATCH (n)-[:AFFECTS]-(p {name: \"Yaw System\"}) RETURN n LIMIT 100",
-      "status": "success",
-      "record_count": 14,
-      "strategy": "unlabeled_target"
-    }
-  ],
-  "failure_breakdown": {"empty_result": 1},
-  "query_plan": {
-    "query_type": "neighborhood",
-    "concept_families": ["alarms"],
-    "entity_strings": ["Yaw System"],
-    "candidate_labels": ["Alarm", "Alarm01", "Alarm02"],
-    "candidate_relationships": ["AFFECTS"]
-  }
-}
-```
-
-### Programmatic Usage
-
-```python
-from src.config import load_config
-from src.cli import run_pipeline
-
-config = load_config("configs/wind_turbine_export.yaml")
-result = run_pipeline(config, "What alarms affect the Yaw System?")
-
-print(f"Success: {result['success']}")
-print(f"Records: {result['record_count']}")
-print(f"Final Cypher: {result['final_cypher']}")
-```
+- **Dual Cypher Generation Methods**:
+  - **LLM-Based**: Uses GPT-4 with Neo4j schema context for flexible generation
+  - **Rule-Based**: Fast, deterministic pattern matching (176x faster, no API costs)
+- **Strict Guardrails**: Enforces read-only operations, LIMIT clauses, and blocks dangerous operations
+- **Comprehensive Comparison**: Multiple Cypher matching strategies (exact, normalized, similarity)
+- **Robust Result Parsing**: Canonical normalization of Neo4j results with stable snippet IDs
+- **Hard Grounding**: Answer generation with explicit provenance and citation requirements
+- **Multi-Metric Evaluation**:
+  - LLM-as-judge (correctness, faithfulness, relevance, context precision)
+  - Attribution quality (citation correctness, coverage, unsupported claim rate)
+  - Overlap metrics (BLEU, ROUGE-1/2/L)
+  - Semantic metrics (BERTScore, SentenceTransformer similarity)
+- **Checkpointing & Resumability**: Save progress and resume from interruptions
+- **Detailed Output**: Row-level CSV, summary report, and error case bundles
+- **Generator Comparison Tools**: Compare LLM vs rule-based performance
 
 ## Architecture
 
 ```
-src/
-├── cli.py              # Command-line interface
-├── batch_processor.py  # Batch processing for CSV files
-├── config.py           # Configuration loading and validation
-├── llm/
-│   ├── client.py       # OpenAI API wrapper
-│   └── prompts.py      # LLM prompt templates
-├── schema/
-│   ├── adapter_base.py         # Abstract schema interface
-│   ├── adapter_from_schema_file.py  # NeoConverse format parser
-│   └── adapter_from_export.py       # Graph export parser
-├── planning/
-│   └── planner.py      # LLM-based query planning
-├── cypher/
-│   ├── generator.py    # Cypher query generation
-│   └── validator.py    # Schema validation & guardrails
-├── execution/
-│   └── neo4j_runner.py # Neo4j query execution
-└── repair/
-    ├── repair_loop.py      # Main repair orchestration
-    ├── pattern_detector.py # Repeated pattern detection
-    └── result_evaluator.py # Result validation
+nl2cypher_eval_pipeline/
+├── src/                          # Core modules
+│   ├── data_loader.py            # CSV loading and validation
+│   ├── cypher_generator.py       # Schema-aware Cypher generation
+│   ├── cypher_matcher.py         # Cypher comparison and similarity
+│   ├── neo4j_executor.py         # Neo4j query execution
+│   ├── result_parser.py          # Result normalization and snippet generation
+│   ├── answer_generator.py       # Grounded answer generation
+│   ├── evaluator.py              # Multi-metric evaluation
+│   ├── output_writer.py          # Output generation
+│   ├── checkpoint_manager.py     # Checkpoint management
+│   └── pipeline.py               # Main orchestration
+├── configs/                      # Configuration files
+│   └── default.yaml              # Default configuration
+├── prompts/                      # LLM prompt templates
+│   ├── cypher_generation.txt
+│   ├── answer_generation.txt
+│   └── judge.txt
+├── tests/                        # Unit tests
+├── runs/                         # Pipeline run outputs
+├── run_pipeline.py               # Main entry point
+├── requirements.txt              # Python dependencies
+└── README.md                     # This file
 ```
 
-## Repair Loop
+## Installation
 
-The repair loop implements three critical features:
+### Prerequisites
 
-### 1. Repeated Pattern Detection
+- Python 3.8+
+- Neo4j database (running and accessible)
+- OpenAI API key (get one at https://platform.openai.com/api-keys)
 
-Prevents infinite loops by detecting when similar queries are generated repeatedly:
+### Setup
 
-```python
-# Queries are normalized (whitespace, LIMIT values, variable names)
-# and hashed to detect duplicates
-"MATCH (n:Label) RETURN n LIMIT 10"  # Hash: abc123
-"MATCH (x:Label) RETURN x LIMIT 50"  # Also Hash: abc123 (same pattern!)
+1. **Clone or navigate to the repository:**
+
+```bash
+cd /home/ubuntu/nl2cypher_eval_pipeline
 ```
 
-### 2. Unlabeled-Target Fallback
+2. **Create and activate virtual environment (recommended):**
 
-When labeled queries fail (wrong label assumption), removes label constraints:
-
-```cypher
--- Initial (fails)
-MATCH (n:Alarm)-[:AFFECTS]-(p:Component {name: "Yaw System"}) RETURN n
-
--- Unlabeled fallback (succeeds)
-MATCH (n)-[:AFFECTS]-(p {name: "Yaw System"}) RETURN n
+```bash
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
 ```
 
-### 3. Concept-Family Coverage Lock
+3. **Install dependencies:**
 
-Validates that results contain expected node types:
-
-```python
-# Question: "What alarms affect the Yaw System?"
-# Expected: Results should contain nodes with labels starting with "Alarm"
-# If results only contain "Component" nodes -> repair triggered
+```bash
+pip install -r requirements.txt
 ```
 
-## Schema Adapter Guide
+4. **Download NLTK data (first time only):**
 
-### Creating a Custom Adapter
-
-```python
-from src.schema.adapter_base import SchemaAdapter
-
-class MyCustomAdapter(SchemaAdapter):
-    def __init__(self, file_path: str):
-        # Parse your custom schema format
-        pass
-    
-    def get_node_labels(self) -> List[str]:
-        # Return all node labels
-        return [...]
-    
-    def get_relationship_types(self) -> List[str]:
-        # Return all relationship types
-        return [...]
-    
-    def get_properties(self, label: str) -> List[str]:
-        # Return properties for a label
-        return [...]
-    
-    def get_adjacency(self) -> Dict[str, List[Tuple[str, str]]]:
-        # Return label-to-label connections
-        # {source_label: [(rel_type, target_label), ...]}
-        return {...}
+```bash
+python -c "import nltk; nltk.download('punkt')"
 ```
 
-### Registering Custom Adapters
+5. **Configure environment variables:**
 
-Edit `src/schema/__init__.py`:
+Create a `.env` file or set environment variables:
 
-```python
-def create_adapter(source: str, path: str) -> SchemaAdapter:
-    if source == "my_custom":
-        return MyCustomAdapter(path)
-    # ... existing adapters
+```bash
+# Required: OpenAI API Key
+export OPENAI_API_KEY="your_openai_api_key_here"
+
+# Optional: Neo4j credentials (can also be set in config yaml)
+export NEO4J_URI="bolt://localhost:7687"
+export NEO4J_USERNAME="neo4j"
+export NEO4J_PASSWORD="123456789"
 ```
+
+Or copy and edit the example file:
+
+```bash
+cp .env.example .env
+# Edit .env with your OpenAI API key and Neo4j credentials
+```
+
+## Configuration
+
+Configuration is managed through YAML files in `configs/`. The default configuration is in `configs/default.yaml`.
+
+### Key Configuration Options
+
+```yaml
+# Neo4j Connection
+neo4j:
+  uri: "bolt://localhost:7687"
+  username: "neo4j"
+  password: "123456789"
+  database: "neo4j"
+  timeout: 30
+
+# LLM Model
+llm_model: "gpt-4"
+temperature: 0.0
+
+# Cypher Generation
+cypher_generation:
+  method: "llm"  # "llm" or "rulebased" - choose generation method
+  default_limit: 50
+  enforce_limit: true
+  
+  # Rule-based specific settings
+  rulebased:
+    kg_json_path: "/path/to/CompleteKG_XAI4Wind_v1.json"
+    similarity_threshold: 0.70
+
+# Output
+output_dir: "runs/run_001"
+checkpoint_batch_size: 5
+```
+
+### Environment Variable Overrides
+
+- `NEO4J_PASSWORD`: Overrides password in config
+- `NEO4J_URI`: Overrides Neo4j URI
+- `NEO4J_USERNAME`: Overrides username
+
+## Usage
+
+### Basic Usage
+
+Run the pipeline on your CSV file:
+
+```bash
+python run_pipeline.py \
+  --input /home/ubuntu/Uploads/DistinctQueriesFull.csv \
+  --outdir runs/run_001
+```
+
+### Advanced Usage
+
+**With custom configuration:**
+
+```bash
+python run_pipeline.py \
+  --input data.csv \
+  --outdir runs/run_002 \
+  --config configs/custom.yaml
+```
+
+**Resume from checkpoint:**
+
+```bash
+python run_pipeline.py \
+  --input data.csv \
+  --outdir runs/run_001 \
+  --resume
+```
+
+**Debug mode:**
+
+```bash
+python run_pipeline.py \
+  --input data.csv \
+  --outdir runs/run_001 \
+  --log-level DEBUG
+```
+
+**Override Neo4j credentials:**
+
+```bash
+python run_pipeline.py \
+  --input data.csv \
+  --outdir runs/run_001 \
+  --neo4j-uri bolt://remote-host:7687 \
+  --neo4j-password mypassword
+```
+
+### Input CSV Format
+
+The input CSV should contain:
+- **Question column**: `question`, `query`, `nl_question`, or `user_query`
+- **Expected Cypher column** (optional): `code`, `expected_cypher`, `gold_cypher`, or `cypher`
+
+Example:
+
+```csv
+question,code
+"What are the top 5 wind turbines by capacity?","MATCH (t:Turbine) RETURN t.name, t.capacity ORDER BY t.capacity DESC LIMIT 5"
+"Find all maintenance records for turbine T001","MATCH (t:Turbine {id: 'T001'})-[:HAS_MAINTENANCE]->(m:Maintenance) RETURN m"
+```
+
+## Rule-Based vs. LLM Generation
+
+The pipeline now supports **two Cypher generation methods**: LLM-based and rule-based. See [RULEBASED_GENERATOR.md](RULEBASED_GENERATOR.md) for detailed documentation.
+
+### Quick Comparison
+
+| Feature | LLM-Based | Rule-Based |
+|---------|-----------|------------|
+| **Speed** | ~0.1 queries/sec | ~18 queries/sec |
+| **Cost** | API calls required | No API costs |
+| **Accuracy** | High flexibility | High for known patterns |
+| **Offline** | ❌ No | ✅ Yes |
+| **Deterministic** | ❌ No | ✅ Yes |
+| **Handles novel patterns** | ✅ Yes | ⚠️ Limited |
+
+### Using Rule-Based Generator
+
+Edit `configs/default.yaml`:
+
+```yaml
+cypher_generation:
+  method: "rulebased"
+  rulebased:
+    kg_json_path: "/path/to/CompleteKG_XAI4Wind_v1.json"
+    similarity_threshold: 0.70
+```
+
+Then run normally:
+
+```bash
+python run_pipeline.py \
+  --input data.csv \
+  --outdir runs/rulebased_run
+```
+
+### Comparing Generators
+
+Compare both generators on the same dataset:
+
+```bash
+python scripts/compare_generators.py \
+  --input data.csv \
+  --config configs/default.yaml \
+  --outdir runs/comparison
+```
+
+### Evaluating Rule-Based Standalone
+
+Evaluate rule-based generator without Neo4j:
+
+```bash
+python scripts/evaluate_rulebased.py \
+  --input data.csv \
+  --kg-json /path/to/kg.json \
+  --outdir runs/rulebased_eval
+```
+
+### When to Use Which Method
+
+**Use Rule-Based** when:
+- Speed is critical (<100ms required)
+- Cost is a concern (no LLM budget)
+- Questions follow known patterns
+- Offline/air-gapped environment
+
+**Use LLM** when:
+- Handling diverse question types
+- Quality over speed
+- Novel patterns expected
+- Can tolerate 5-10s latency
+
+**Hybrid Approach** (Recommended):
+1. Try rule-based first (fast path)
+2. Fall back to LLM if confidence low
+3. Log patterns for rule improvement
+
+## Output
+
+### Output Directory Structure
+
+```
+runs/run_001/
+├── results_full.csv           # Row-level results with all metrics
+├── summary_report.md          # Aggregated statistics and analysis
+├── error_cases/               # Detailed error case bundles
+│   ├── <row_id_1>.json
+│   ├── <row_id_2>.json
+│   └── ...
+├── checkpoints/               # Checkpoint files for resumability
+│   ├── checkpoint.json
+│   └── partial_results.jsonl
+└── pipeline_YYYYMMDD_HHMMSS.log  # Pipeline execution log
+```
+
+### results_full.csv
+
+Contains one row per input question with columns:
+- Basic: `row_id`, `question`, `expected_cypher`, `generated_cypher`
+- Cypher matching: `cypher_exact_match`, `cypher_normalized_match`, `cypher_similarity`, `cypher_diff`
+- Execution: `expected_exec_status`, `generated_exec_status`, runtimes, record counts
+- Parsing: shape signatures, normalized JSON, snippets
+- Answers: `gold_answer`, `generated_answer`, full JSON structures
+- Judge scores: `judge_correctness`, `judge_faithfulness`, `judge_relevance`, `judge_context_precision`
+- Attribution: `num_claims`, `citation_precision`, `citation_coverage`, `unsupported_claim_rate`
+- Overlap: BLEU, ROUGE-1/2/L scores
+- Semantic: BERTScore, sentence similarity
+- Explainability: KG paths count, node counts
+
+### summary_report.md
+
+Markdown report with:
+- Success rates for generation and execution
+- Cypher matching statistics
+- Judge score distributions (mean, median, std, min, max)
+- Attribution quality metrics
+- Top recurring error tags
+- Correlation analysis (Cypher similarity → answer quality)
+- Worst 20 cases with diagnostics
+
+### error_cases/
+
+JSON bundles for failed or low-scoring cases, containing:
+- Full input (question, expected Cypher)
+- Generated Cypher and comparison results
+- Execution results (expected and generated)
+- Parsed results and snippets
+- Generated answers
+- Evaluation scores and explanations
+- Error traces
+
+## Pipeline Flow
+
+For each row in the input CSV:
+
+1. **Generate Cypher**: Schema-aware generation with guardrails
+2. **Compare Cypher**: Exact match, normalized match, similarity score
+3. **Execute Expected Cypher**: Run against Neo4j database
+4. **Execute Generated Cypher**: Run against Neo4j database
+5. **Parse Results**: Normalize both results into canonical JSON + snippets
+6. **Generate Gold Answer**: From expected snippets (hard grounded)
+7. **Generate Answer**: From generated snippets (hard grounded)
+8. **Evaluate**: 
+   - LLM judge comparison
+   - Attribution quality check
+   - Overlap metrics (BLEU, ROUGE)
+   - Semantic metrics (BERTScore, SentenceTransformer)
+9. **Save Results**: Checkpoint and output
+
+## Evaluation Metrics
+
+### LLM-as-Judge (0-5 scale)
+
+- **Correctness**: Factual accuracy vs. gold answer
+- **Faithfulness**: How well claims are grounded in cited evidence
+- **Relevance**: Relevance to the question
+- **Context Precision**: How well relevant evidence is used
+
+### Attribution Quality
+
+- **Citation Precision**: Proportion of cited claims that are supported
+- **Citation Coverage**: Proportion of claims with citations
+- **Unsupported Claim Rate**: Proportion of claims without valid support
+
+### Overlap Metrics
+
+- **BLEU**: N-gram overlap with gold answer
+- **ROUGE-1/2/L**: Unigram/bigram/longest common subsequence overlap
+
+### Semantic Metrics
+
+- **BERTScore**: Contextual embedding similarity
+- **SentenceTransformer Similarity**: Sentence-level cosine similarity
+
+## Error Handling
+
+The pipeline is designed to be robust:
+
+- Per-row error handling (one row failure doesn't stop pipeline)
+- Structured error logging with trace IDs
+- Checkpointing for resumability
+- Graceful degradation (continue with partial results)
+- Detailed error bundles for debugging
 
 ## Testing
 
+Run unit tests:
+
 ```bash
-# Run all tests
-pytest tests/ -v
-
-# Run specific test file
-pytest tests/test_repeated_pattern.py -v
-
-# Run with coverage
-pytest tests/ --cov=src --cov-report=html
+pytest tests/
 ```
 
-### Test Coverage
+Run with coverage:
 
-- `test_repeated_pattern.py` - Normalized hashing and duplicate detection
-- `test_unlabeled_target_fallback.py` - Fallback pattern generation
-- `test_concept_family_lock.py` - Result type validation
+```bash
+pytest --cov=src tests/
+```
+
+Test on a small subset first:
+
+```bash
+# Create a test CSV with first 5 rows
+head -n 6 /home/ubuntu/Uploads/DistinctQueriesFull.csv > test_small.csv
+
+# Run pipeline
+python run_pipeline.py --input test_small.csv --outdir runs/test_run
+```
 
 ## Troubleshooting
 
-### Common Issues
-
-**"LLM API key is not set"**
-- Ensure `OPENAI_API_KEY` environment variable is set
-- Or set it directly in the config YAML
-
-**"Schema file not found"**
-- Check the `schema.path` in your config
-- Ensure the path is absolute or relative to working directory
-
-**"Connection refused" to Neo4j**
-- Verify Neo4j is running
-- Check `NEO4J_URI` (default: bolt://localhost:7687)
-- Verify credentials
-
-**Empty results for all queries**
-- Check if the entity strings exist in your database
-- Try with `enable_unlabeled_target_fallback: true`
-- Verify schema matches actual database structure
-
-### Debug Mode
+### Neo4j Connection Issues
 
 ```bash
-# Enable verbose logging
-python -m src.cli run -v --config configs/config.yaml --question "..."
+# Test connection
+python -c "from neo4j import GraphDatabase; driver = GraphDatabase.driver('bolt://localhost:7687', auth=('neo4j', '123456789')); driver.verify_connectivity(); print('Connected!')"
 ```
 
-## Examples
-
-### Wind Turbine Domain
+### Missing NLTK Data
 
 ```bash
-# Using full graph export
-python -m src.cli run --config configs/wind_turbine_export.yaml \
-    --question "What alarms affect the Yaw System?"
+python -c "import nltk; nltk.download('punkt')"
+```
 
-# Using schema file
-python -m src.cli run --config configs/wind_turbine_schema.yaml \
-    --question "What fault events affect the Transformer?"
+### OpenAI API Issues
 
-# More examples
-python -m src.cli run --config configs/wind_turbine_export.yaml \
-    --question "Show all preventive actions for the Pitch System"
+The pipeline requires the `OPENAI_API_KEY` environment variable. Ensure it's set correctly:
 
-python -m src.cli run --config configs/wind_turbine_export.yaml \
-    --question "What features are monitored by SCADA?"
+```bash
+export OPENAI_API_KEY="your_openai_api_key_here"
+```
+
+Get your API key from https://platform.openai.com/api-keys
+
+### Out of Memory
+
+For large datasets, reduce `checkpoint_batch_size` in config or process in batches.
+
+## Customization
+
+### Custom Prompts
+
+Edit prompt templates in `prompts/` directory:
+- `cypher_generation.txt`: Cypher generation prompt
+- `answer_generation.txt`: Answer generation prompt
+- `judge.txt`: LLM judge prompt
+
+### Custom Guardrails
+
+Edit `configs/default.yaml`:
+
+```yaml
+guardrails:
+  blocked_keywords:
+    - CREATE
+    - DELETE
+    # Add more...
+  blocked_calls:
+    - apoc.
+    # Add more...
+  allowed_procedures:
+    - apoc.meta.schema
+    # Whitelist specific procedures
+```
+
+### Custom Metrics
+
+Extend `src/evaluator.py` to add your own metrics.
+
+## Performance
+
+- **Single row processing time**: ~10-30 seconds (depends on LLM calls)
+- **Checkpointing**: Every 5 rows by default (configurable)
+- **Memory usage**: Moderate (~1-2 GB for typical datasets)
+- **Parallelization**: Currently sequential (can be extended)
+
+## Citation
+
+If you use this pipeline in your research, please cite:
+
+```bibtex
+@software{nl2cypher_eval_pipeline,
+  title = {NL2Cypher Evaluation Pipeline},
+  year = {2026},
+  author = {Abacus.AI},
+  version = {1.0.0}
+}
 ```
 
 ## License
 
 MIT License
 
-## Contributing
+## Support
 
-1. Fork the repository
-2. Create a feature branch
-3. Add tests for new functionality
-4. Submit a pull request
+For issues, questions, or contributions, please contact the development team.
 
-## Changelog
+## Acknowledgments
 
-### v1.1.0
-- Added batch processing capability for CSV files
-- New `batch` CLI command to process multiple questions
-- Detailed output metrics (success rate, execution time, failure breakdown)
-- Progress tracking and summary reporting
-
-### v1.0.0
-- Initial production-ready release
-- LLM-based dynamic planning (no hardcoded classification)
-- Schema-driven Cypher generation
-- Repair loop with 3 critical features
-- Support for NeoConverse and export schema formats
-- CLI interface with validation and connection testing
+- Built with OpenAI LLM APIs
+- Uses Neo4j Python driver
+- Evaluation metrics from NLTK, ROUGE, BERTScore, and SentenceTransformers

@@ -45,23 +45,43 @@ HybridRAG-XAI4Wind/
 │   ├── scadadescriptions.csv                # SCADA parameter descriptions
 │   └── scadanames.csv                       # SCADA parameter names
 │
-├── kg_rag/                        # KG-RAG pipeline (NL→Cypher→Neo4j)
-│   ├── src/                       # Core pipeline modules
-│   │   ├── config.py              # YAML config + env var resolution
-│   │   ├── cli.py                 # Command-line interface
-│   │   ├── batch_processor.py     # Batch question processing
-│   │   ├── llm/                   # OpenAI/Anthropic LLM client + prompts
-│   │   ├── schema/                # KG schema adapters
-│   │   ├── planning/              # LLM-based query planning
-│   │   ├── cypher/                # Cypher generation + schema validation
-│   │   ├── execution/             # Neo4j query execution
-│   │   └── repair/                # Query repair loop (anti-loop, fallback)
-│   ├── tests/                     # Unit tests for repair strategies
-│   ├── configs/                   # YAML configuration files
-│   │   ├── xai4wind_schema.yaml   # Config using schema file
-│   │   └── xai4wind_export.yaml   # Config using full KG export
+├── kg_rag/                        # KG-RAG pipeline (NL→Cypher→Neo4j evaluation)
+│   ├── src/                       # Core pipeline modules (flat structure)
+│   │   ├── pipeline.py            # Main NL2CypherPipeline orchestration
+│   │   ├── cypher_generator.py    # LLM-based Cypher generation
+│   │   ├── cypher_generator_rulebased.py  # Rule-based Cypher generator (fast)
+│   │   ├── cypher_matcher.py      # Cypher similarity comparison
+│   │   ├── neo4j_executor.py      # Neo4j query execution
+│   │   ├── answer_generator.py    # Hard-grounded answer generation
+│   │   ├── evaluator.py           # Multi-metric evaluation (LLM judge, BLEU, ROUGE, BERTScore)
+│   │   ├── result_parser.py       # Neo4j result normalization + snippet generation
+│   │   ├── data_loader.py         # CSV loading and validation
+│   │   ├── llm_client.py          # OpenAI API wrapper with retry logic
+│   │   ├── output_writer.py       # CSV + report generation
+│   │   ├── checkpoint_manager.py  # Resumable processing checkpoints
+│   │   ├── results_regenerator.py # Re-run evaluation from saved results (no Neo4j)
+│   │   ├── fast_path_generator.py # Fast-path Cypher generation
+│   │   └── json_utils.py          # JSON serialization utilities
+│   ├── tests/                     # Unit tests
+│   │   ├── test_cypher_matcher.py
+│   │   ├── test_data_loader.py
+│   │   ├── test_result_parser.py
+│   │   └── test_integration.py
+│   ├── scripts/                   # Utility scripts
+│   │   ├── check_neo4j.py         # Verify Neo4j connectivity
+│   │   ├── evaluate_rulebased.py  # Run rule-based evaluation
+│   │   ├── analyze_results.py     # Analyze evaluation outputs
+│   │   └── compare_generators.py  # Compare LLM vs rule-based generators
+│   ├── prompts/                   # LLM prompt templates
+│   │   ├── cypher_generation.txt  # Cypher generation system prompt
+│   │   ├── answer_generation.txt  # Answer generation prompt
+│   │   └── judge.txt              # LLM-as-judge evaluation prompt
+│   ├── configs/
+│   │   └── default.yaml           # Full pipeline configuration
+│   ├── run_pipeline.py            # Main entry point
+│   ├── validate_setup.py          # Pre-run setup validation
+│   ├── test_rulebased.py          # Quick rule-based generator test
 │   ├── requirements.txt
-│   ├── pyproject.toml
 │   └── README.md                  # Detailed KG-RAG usage guide
 │
 ├── vector_rag/                    # Vector-RAG pipeline (embedding + LLM)
@@ -197,27 +217,40 @@ cp .env.example .env
 
 ### Step 1 — KG-RAG Pipeline
 
-Converts natural language questions to Cypher queries and executes them against a Neo4j knowledge graph. **Requires a running Neo4j instance** with the XAI4Wind knowledge graph loaded.
+Converts natural language questions to Cypher queries, executes them against a Neo4j knowledge graph, generates grounded answers, and evaluates them using multi-metric scoring. **Requires a running Neo4j instance** with the XAI4Wind knowledge graph loaded.
 
 ```bash
-# Single question
-python kg_rag/src/cli.py run \
-    --config kg_rag/configs/xai4wind_schema.yaml \
-    --question "What maintenance actions are recommended for blade erosion?"
+# Install KG-RAG dependencies (including spaCy for the rule-based generator)
+pip install -r kg_rag/requirements.txt
+python -m spacy download en_core_web_sm
 
-# Batch processing from CSV
-python kg_rag/src/cli.py batch \
-    --config kg_rag/configs/xai4wind_schema.yaml \
-    --input data/DistinctQueriesTest50_cyphertest.csv \
-    --output results/kg_rag/test_results.csv \
-    --question-col question
+# Validate setup before running
+python kg_rag/validate_setup.py
 
-# Test Neo4j connection
-python kg_rag/src/cli.py test-connection \
-    --config kg_rag/configs/xai4wind_schema.yaml
+# Run the full pipeline (edit configs/default.yaml first)
+python kg_rag/run_pipeline.py --config kg_rag/configs/default.yaml
+
+# Quick smoke test on 5 rows
+python kg_rag/run_pipeline.py --config kg_rag/configs/default.yaml --max-rows 5
+
+# Check Neo4j connectivity
+python kg_rag/scripts/check_neo4j.py
+
+# Run rule-based generator only (no Neo4j required for schema loading)
+python kg_rag/scripts/evaluate_rulebased.py --config kg_rag/configs/default.yaml
+
+# Analyze existing results
+python kg_rag/scripts/analyze_results.py --results runs/run_001/results_full.csv
+
+# Compare LLM vs rule-based Cypher generators
+python kg_rag/scripts/compare_generators.py --config kg_rag/configs/default.yaml
 ```
 
-See `kg_rag/README.md` for full KG-RAG documentation.
+**Two generation modes** (set `cypher_generation.method` in `configs/default.yaml`):
+- `rulebased` — fast, deterministic rule-based Cypher generation (used for paper results)
+- `llm` — GPT-4-turbo-based generation (more flexible, requires more API calls)
+
+See `kg_rag/README.md` and `kg_rag/QUICKSTART.md` for full documentation.
 
 ### Step 2 — Vector-RAG Pipeline
 

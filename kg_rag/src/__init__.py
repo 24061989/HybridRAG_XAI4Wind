@@ -1,2 +1,2 @@
-"""NL2Cypher Pipeline - Schema-driven Natural Language to Cypher conversion."""
+"""NL2Cypher Evaluation Pipeline"""
 __version__ = "1.0.0"

@@ -1,0 +1,75 @@
+{
+  "original": {
+    "judge_correctness": 4.116,
+    "judge_faithfulness": 1.58,
+    "judge_relevance": 4.718,
+    "judge_context_precision": 0.015
+  },
+  "reeval": {
+    "judge_correctness": 4.599,
+    "judge_faithfulness": 4.231,
+    "judge_relevance": 4.739,
+    "judge_context_precision": 3.016
+  },
+  "delta": {
+    "judge_correctness": 0.483,
+    "judge_faithfulness": 2.651,
+    "judge_relevance": 0.021,
+    "judge_context_precision": 3.001
+  },
+  "overlap_metrics": {
+    "bleu": 0.585,
+    "rouge1_f1": 0.7,
+    "rouge2_f1": 0.634,
+    "rougeL_f1": 0.688
+  },
+  "citation_metrics": {
+    "num_claims": 1.351,
+    "num_cited_claims": 0.284,
+    "citation_precision": 0.195,
+    "citation_coverage": 0.225,
+    "unsupported_claim_rate": 0.805,
+    "kg_citations": 0.293,
+    "manual_citations": 0.0,
+    "scada_citations": 0.0,
+    "dual_source_answers": 0
+  },
+  "per_mode": {
+    "ABSTAIN": {
+      "count": 170,
+      "correctness_mean": 4.882,
+      "faithfulness_mean": 4.971,
+      "relevance_mean": 4.794,
+      "context_precision_mean": 0.088
+    },
+    "COLLABORATIVE": {
+      "count": 4,
+      "correctness_mean": 3.75,
+      "faithfulness_mean": 3.75,
+      "relevance_mean": 3.75,
+      "context_precision_mean": 3.75
+    },
+    "DISCOVERY": {
+      "count": 108,
+      "correctness_mean": 4.861,
+      "faithfulness_mean": 0.954,
+      "relevance_mean": 4.889,
+      "context_precision_mean": 0.222
+    },
+    "KG_PRIMARY": {
+      "count": 596,
+      "correctness_mean": 4.755,
+      "faithfulness_mean": 4.909,
+      "relevance_mean": 4.891,
+      "context_precision_mean": 4.775
+    },
+    "VECTOR_FALLBACK": {
+      "count": 122,
+      "correctness_mean": 3.238,
+      "faithfulness_mean": 2.803,
+      "relevance_mean": 3.82,
+      "context_precision_mean": 0.951
+    }
+  },
+  "note": "Re-evaluation fixes: (A) context routed per mode for faithfulness/context_precision; (B) enriched gold for DISCOVERY rows using validated discovery answers; (C) citation metrics recomputed for [C###]/[S###] format"
+}

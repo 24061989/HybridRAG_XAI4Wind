@@ -1,0 +1,59 @@
+{
+  "total_rows": 1330,
+  "llm_judge": {
+    "judge_correctness": {
+      "mean": 2.5466165413533837,
+      "std": 1.978364879265825,
+      "min": 0.0,
+      "max": 5.0
+    },
+    "judge_faithfulness": {
+      "mean": 2.943609022556391,
+      "std": 2.1548012215767027,
+      "min": 0.0,
+      "max": 5.0
+    },
+    "judge_relevance": {
+      "mean": 3.731578947368421,
+      "std": 1.6383234112523177,
+      "min": 0.0,
+      "max": 5.0
+    },
+    "judge_context_precision": {
+      "mean": 1.6293233082706766,
+      "std": 1.8552300121620147,
+      "min": 0.0,
+      "max": 5.0
+    }
+  },
+  "overlap": {
+    "bleu": {
+      "mean": 0.1252662579624989,
+      "std": 0.1889330009466163
+    },
+    "rouge1_f1": {
+      "mean": 0.3316965871037609,
+      "std": 0.3099317702034378
+    },
+    "rouge2_f1": {
+      "mean": 0.2153919747539503,
+      "std": 0.25859913443913574
+    },
+    "rougeL_f1": {
+      "mean": 0.2852037009292321,
+      "std": 0.28617741290673826
+    }
+  },
+  "semantic": {
+    "sentence_similarity": {
+      "mean": 0.49371728501755296,
+      "std": 0.3665806849422085
+    }
+  },
+  "confidence_distribution": {
+    "HIGH": 786,
+    "LOW": 495,
+    "MEDIUM": 49
+  },
+  "discovery_count": 125
+}

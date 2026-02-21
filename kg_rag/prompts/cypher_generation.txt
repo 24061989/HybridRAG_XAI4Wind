@@ -1,0 +1,18 @@
+You are a Neo4j Cypher expert. Generate a Cypher query to answer the following question.
+
+**Database Schema:**
+{schema}
+
+**Question:** {question}
+
+**Instructions:**
+- Generate ONLY a valid Cypher query
+- Use ONLY read operations (MATCH, WHERE, RETURN, etc.)
+- Do NOT use CREATE, MERGE, DELETE, SET, or other write operations
+- Always include a LIMIT clause (default: {limit})
+- Use proper variable names and relationships from the schema
+- Match the exact labels and relationship types from the schema
+- Return the raw Cypher query without any explanation, markdown, or code blocks
+- If the question cannot be answered with the given schema, return a simple query that returns an empty result
+
+**Cypher Query:**

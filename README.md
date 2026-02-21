@@ -139,12 +139,12 @@ All evaluation uses an **LLM-as-judge** framework (GPT-4-turbo, 0–5 scale) acr
 
 ### Overall Performance (1,000 queries, LLM judge scores out of 5)
 
-| System | Correctness | Faithfulness | Relevance | Context Precision |
+| System | Correctness | Faithfulness | Relevance | Context Precision | Coverage
 |--------|:-----------:|:------------:|:---------:|:-----------------:|
-| **KG-RAG** | 4.82 | 4.91 | 4.88 | 4.82 |
-| **Vector-RAG** | — | — | — | — |
-| **Hybrid-RAG (v1)** | 4.60 | 4.23 | 4.74 | 3.02 |
-| **Hybrid-RAG (v2, fair)** | **4.76** | **4.87** | **4.94** | **4.75** |
+| **KG-RAG** | 4.82 | 4.91 | 4.88 | 4.82 | 60.0% |
+| **Vector-RAG** | 4.43 | 4.69 | 4.80 | 4.41 | 72.7% |
+| **Hybrid-RAG (v1)** | 4.60 | 4.23 | 4.74 | 3.02 | **80.9%** |
+| **Hybrid-RAG (v2, fair)** | **4.76** | **4.87** | **4.94** | **4.75** | **80.9%** |
 
 > **Hybrid v2** applies fair-evaluation corrections to account for scoring asymmetries between the systems (see `reeval_v2.py` for full methodology).
 

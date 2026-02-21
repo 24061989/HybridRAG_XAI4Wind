@@ -1,0 +1,44 @@
+# =============================================================================
+# HybridRAG Pipeline Dependencies
+# =============================================================================
+
+# Core dependencies
+pyyaml>=6.0.1              # Configuration file parsing
+python-dotenv>=1.0.0       # Environment variable loading from .env files
+
+# Tokenization
+tiktoken>=0.5.0            # OpenAI tokenizer for chunk size counting
+
+# Vector database
+chromadb>=0.4.0            # Vector database for embeddings storage and retrieval
+
+# LLM Providers
+openai>=1.0.0              # OpenAI API client (embeddings + optional LLM)
+anthropic>=0.18.0          # Anthropic Claude API client
+
+# Data processing
+pandas>=2.0.0              # Data manipulation
+numpy>=1.24.0              # Numerical operations
+
+# =============================================================================
+# Evaluation Metrics Dependencies (aligned with KG-RAG evaluator)
+# =============================================================================
+
+# Text overlap metrics
+nltk>=3.8.0                # BLEU score calculation
+rouge-score>=0.1.2         # ROUGE metrics
+
+# Semantic similarity metrics
+bert-score>=0.3.13         # BERTScore for semantic evaluation
+sentence-transformers>=2.2.0  # Sentence embeddings for similarity
+
+# Note: sentence-transformers will install torch as a dependency
+# For smaller install, you can use: pip install sentence-transformers --no-deps
+# and install a CPU-only torch version separately
+
+# =============================================================================
+# Development dependencies (optional)
+# =============================================================================
+# pytest>=7.0.0            # Testing framework
+# black>=23.0.0            # Code formatting
+# mypy>=1.0.0              # Type checking

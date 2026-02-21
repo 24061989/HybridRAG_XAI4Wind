@@ -1,0 +1,33 @@
+[project]
+name = "nl2cypher-pipeline"
+version = "1.0.0"
+description = "Production-ready NL-to-Cypher pipeline with LLM-based planning and repair loop"
+requires-python = ">=3.9"
+dependencies = [
+    "openai>=1.0.0",
+    "neo4j>=5.0.0",
+    "pyyaml>=6.0",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "pytest>=7.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

@@ -1,0 +1,1866 @@
+question,goldanswers,goldanswers_cleaned
+What alarms affect the wind turbine's Yaw System?,"1. n: description=(DEMOTED) Yaw Brake 2 Under Pressure Full Brake, alarm_no=901
+2. n: alarm_no=906
+3. n: alarm_no=908
+4. n: details=Yaw motor error. The turbine has not moved enough after several seconds of requesting
+CW or CCW rotation.
+5. n: details=High pressure on yaw brake
+6. n: details=Twist sensor fail
+7. n: details=Yaw motor feedback failure
+8. n: details=Unwinding error
+9. n: details=Maximum twisting time
+10. n: details=Low pressure on yaw brake
+... and 4 more results","Alarms affecting the Yaw System (from the KG data):
+
+- 901 — Yaw Brake 2 Under Pressure / Full Brake  
+- 906 (listed)  
+- 908 (listed)  
+- Yaw motor error — turbine didn’t move enough after CW/CCW request  
+- Yaw motor feedback failure  
+- Twist sensor fail  
+- High pressure on yaw brake  
+- Low pressure on yaw brake  
+- Unwinding error  
+- Maximum twisting time
+
+(There are 4 additional results not shown in the excerpt.)"
+What fault events affect the wind turbine Yaw System subsystem?,"1. p: details=Yaw motor error. The turbine has not moved enough after several seconds of requesting
+CW or CCW rotation.
+2. p: details=High pressure on yaw brake
+3. p: details=Twist sensor fail
+4. p: details=Yaw motor feedback failure
+5. p: details=Unwinding error
+6. p: details=Maximum twisting time
+7. p: details=Low pressure on yaw brake
+8. p: details=Yaw motor thermal fuse trip","- Yaw motor error (turbine did not move enough after CW/CCW command)
+- Yaw motor feedback failure
+- Yaw motor thermal fuse trip
+- Twist sensor fail
+- Unwinding error
+- Maximum twisting time exceeded
+- High pressure on yaw brake
+- Low pressure on yaw brake"
+Show all specific preventive actions for Yaw System of the wind turbine,"1. p: act=33, initial_periodicity=-, gen_periodicity=12 months, details=Motorgear actuators inspection
+2. p: act=32, initial_periodicity=-, gen_periodicity=12 months, details=Sensor inspection
+3. p: act=31, initial_periodicity=-, gen_periodicity=12 months, details=General inspection
+4. p: act=39, initial_periodicity=-, gen_periodicity=12 months, details=Lower guide setting
+5. p: act=38, initial_periodicity=-, gen_periodicity=12 months, details=Crown and pinion inspection
+6. p: act=37, initial_periodicity=-, gen_periodicity=12 months, details=Guiding pads inspection
+7. p: act=36, initial_periodicity=-, gen_periodicity=12 months, details=Gliding pads inspection
+8. p: act=35, initial_periodicity=-, gen_periodicity=12 months, details=Track inspection
+9. p: act=34, initial_periodicity=-, gen_periodicity=60 months, details=Gear oil substitution
+10. p: act=44, initial_periodicity=-, gen_periodicity=6 months, details=Radial guide track greasing
+... and 28 more results","Here are the specific preventive actions for the Yaw System from the provided KG_JSON entries:
+
+1. act=33 — Motorgear actuators inspection — initial_periodicity: - — gen_periodicity: 12 months  
+2. act=32 — Sensor inspection — initial_periodicity: - — gen_periodicity: 12 months  
+3. act=31 — General inspection — initial_periodicity: - — gen_periodicity: 12 months  
+4. act=39 — Lower guide setting — initial_periodicity: - — gen_periodicity: 12 months  
+5. act=38 — Crown and pinion inspection — initial_periodicity: - — gen_periodicity: 12 months  
+6. act=37 — Guiding pads inspection — initial_periodicity: - — gen_periodicity: 12 months  
+7. act=36 — Gliding pads inspection — initial_periodicity: - — gen_periodicity: 12 months  
+8. act=35 — Track inspection — initial_periodicity: - — gen_periodicity: 12 months  
+9. act=34 — Gear oil substitution — initial_periodicity: - — gen_periodicity: 60 months  
+10. act=44 — Radial guide track greasing — initial_periodicity: - — gen_periodicity: 6 months
+
+The KG_JSON note says there are 28 more results. If you want, I can list all remaining actions too — please provide the full KG_JSON or confirm you want me to fetch/expand the rest."
+Show specific corrective actions for fault event affecting wind turbine Yaw System system,"1. p: activities=['Checking to see if counters are working correctly in manual yaw. If not, the enconder\nhas to be replaced', 'Untwisting the turbine, reseting turtle, and reseting the counters on the touchscreen', 'Checking wiring breaks, connection points, cuts', 'Checking connection on the I/O card']
+2. p: activities=['Checking for wiring breaks, connection points or cuts', 'Checking the connection on the I/O card', 'Verifying that the I/O card is working']
+3. p: activities=['Checking for wiring breaks, connection points or cuts', 'Checking the connection on the I/O card', 'Verifying that the I/O card is working']
+4. p: activities=['Checking to see if the counters are working correctly in manual yaw mode. If not, the\nenconder should be replaced', 'Untwisting the turbine, reseting the turtle and the counters on the touchscreen', 'Checking for wiring breaks, connection points or cuts', 'Checking the connection on the I/O card', 'Verifying that the I/O card is working']
+5. p: activities=['Revising if encoder is counting', 'Checking the wiring breaks, connection points, cuts', 'Checking the connection on the I/O card', 'Verifying that the I/O card is working', 'Changing the yaw encoder', 'Changing yaw motor']
+6. p: activities=['Checking the pressure with manometer', 'Adjusting it accordingly', 'Checking if the pressure switch is wired correctly']
+7. p: activities=['Checking pressure with manometer', 'Adjusting it accordingly', 'Checking if the pressure switch is wired correctly']
+8. p: activities=['Checking the yaw motors wiring', 'Megger Yaw Motors', 'Checking the yaw sensor', 'Reseting the thermal breaker', 'Ensuring the breaker amps set to the proper amps', 'Greasing the yaw', 'Checking that the oil in the worm gear & planetary gear is at appropriate levels', 'Turning the yaw breaker amps up']","Safety first: isolate turbine, apply lockout/tagout, follow manufacturer procedures and site safety rules before any inspection or repair.
+
+Recommended corrective actions (grouped and ordered):
+
+1. Verify and reproduce fault
+- Attempt manual yaw and observe counters/encoder output on touchscreen.
+- Record fault codes, alarm timestamps and behavior.
+
+2. Encoder / counters / yaw sensor
+- Check if encoder is counting in manual yaw mode. If no count, verify encoder power and signal wiring.
+- Inspect encoder connector for corrosion/damage; reseat connectors.
+- If encoder still not counting, replace yaw encoder.
+- After replacement, verify counts in manual yaw and calibrate if required.
+
+3. Wiring, connectors and I/O card
+- Visually inspect all yaw wiring for breaks, chafing, cuts and damaged connection points.
+- Check and tighten connectors at panels, encoder, motors and I/O card.
+- Verify wiring of pressure switch and other yaw-related sensors.
+- Test continuity and signals to the I/O card; replace or reseat I/O card if faulty.
+- After repairs, verify inputs/outputs from the I/O card in diagnostics.
+
+4. Yaw motors and electrical protection
+- Inspect yaw motor wiring for damage; megger/insulation test motors per procedure.
+- Reset thermal breakers; verify breaker settings match manufacturer amps.
+- Do not increase breaker trip settings beyond manufacturer specification; if motors stall/trip, investigate root cause (mechanical binding, overload) before changing protection.
+- If motor is faulty, replace yaw motor and retest.
+
+5. Mechanical / lubrication / gearbox
+- Untwist cable if turbine yaw cable is twisted; perform turtle reset and reset counters on touchscreen per procedure.
+- Grease yaw bearings and ensure lubrication scheme followed.
+- Check oil levels in worm gear and planetary gearbox; top/change oil if outside spec.
+
+6. Pressure/ pneumatic components (if applicable)
+- Check pressure with a manometer and adjust to specified value.
+- Verify pressure switch is wired correctly and functioning; replace if defective.
+
+7. Functional verification and commissioning
+- After corrective work, perform manual and automatic yaw cycles; verify encoder counts, motor operation, brake release, and all alarms cleared.
+- Log tests, settings and parts replaced. Monitor system for several cycles before returning to normal operation.
+
+Document all steps, parts replaced and test results. If persistent or unclear faults remain, escalate to OEM support."
+What are different fault events affecting the Yaw System System in the wind turbine?,"1. p: description=(DEMOTED) Yaw Brake 2 Under Pressure Full Brake, alarm_no=901
+2. p: alarm_no=906
+3. p: alarm_no=908
+4. p: details=Yaw motor error. The turbine has not moved enough after several seconds of requesting
+CW or CCW rotation.
+5. p: details=High pressure on yaw brake
+6. p: details=Twist sensor fail
+7. p: details=Yaw motor feedback failure
+8. p: details=Unwinding error
+9. p: details=Maximum twisting time
+10. p: details=Low pressure on yaw brake
+... and 4 more results","Common yaw‑system fault events (from the KG data):
+
+- Yaw motor error — turbine did not move sufficiently after CW/CCW command (rotation failure/insufficient motion)  
+- Yaw motor feedback failure (encoder/position feedback loss)  
+- Twist sensor failure (twist/strain sensor fault)  
+- Unwinding error (cable wrap/unwind problem)  
+- Maximum twisting time / rotation timeout (operation exceeded allowed time)  
+- Yaw brake low pressure (insufficient brake pressure)  
+- Yaw brake high pressure (excessive brake pressure)  
+- Yaw Brake 2 Under Pressure → Full brake applied (alarm_no=901, DEMOTED)  
+- Other alarm codes (e.g., alarm_no=906, alarm_no=908) and several additional related faults
+
+If you want, I can expand each entry with probable causes, diagnostics, or recommended actions."
+What are some important details for the Blades subsystem of the wind turbine?,n: Blades,"- Function: convert wind energy to rotor torque via airfoil lift; aerodynamic shape critical for Cp and noise.
+- Geometry: length, chord, twist distribution and taper; tip shape and tip speed ratio determine performance.
+- Materials/construction: composite skins + spar (glass/carbon fibers, epoxy/resin), shear webs, core (foam/balsa); balance of stiffness, strength, fatigue resistance and weight.
+- Structural design: primary spar for bending loads, load paths for flapwise/edgewise loads, safety factors for ultimate and fatigue loads.
+- Root/hub interface: bolt pattern, tapered root or flange, bearing loads, torque transfer and sealing; compatibility with hub/pitch system.
+- Pitch control: blade pitch bearings and actuators for power/loads control and feathering in shutdown; redundancy and sealing.
+- Aerodynamic features: airfoil selection, leading/trailing edge geometry, vortex generators, serrations/winglets for noise and performance.
+- Protection: erosion-resistant leading-edge coatings, lightning protection system (conductors, receptors), UV/ice protection.
+- Dynamics & loads: aeroelastic behavior, blade natural frequencies, modal damping, flutter avoidance, fatigue life under turbulent inflow.
+- Mass properties: mass, center of gravity, moment of inertia — affect drivetrain loads and control tuning.
+- Sensors & instrumentation: strain gauges, accelerometers, lightning/current sensors, blade-root load sensors for condition monitoring.
+- Manufacturing & quality: tolerances, nondestructive inspection, bonding quality, balance and tip alignment, traceability.
+- Maintenance & repair: inspection intervals, repair procedures for cracks/erosion/delamination, transport/handling constraints.
+- Certification & standards: compliance with IEC, class-specific load cases, testing (static, fatigue, full-scale).
+
+These are the key details to consider for blade design, manufacture, operation and maintenance."
+What are general corrective activities for the Blades subsystem of the wind turbine?,"n.CorrectiveActivities: The rotor is composed by the rotor blades and the hub., The principle of structural repairs of blades is to recover the carrying capacity by:
+o The ahesive bonding of the glue joints.
+o Pasting composites fabric patches on fractured areas in order to by-pass
+efforts. These patches are composed of a fractured equivalent composite fabrics and are overlapped in different sizes to achieve a gradual tension
+transition., To repair the pitch hydraulic system the following steps should be followed: The first one is to deconstruct the cylinder:
+􀂾 To lock the rotor blade vertically upwards.
+􀂾 To lock the blades in a position 29 degree., The hydraulic unit weighs approximately 90 kg, so some precautions have to be taken, in
+addition to the use of appropriate means for its removal:
+􀂾 To operate the cylinder, it is necessary to reduce the weight by removing the
+hydraulic block at the rear of the cylinder.
+􀂾 The cylinder must be disconnected from the cradle of patella loosening the 4
+screws and unscrewing the cylinder rod., To replace the spherical:
+􀂾 To lock rotor blade horizontally.
+􀂾 To lock the blade in 29º position.
+􀂾 To loosen the 6 screws and to remove the cover.
+􀂾 To remove the clip ring hairpin kneecap.
+􀂾 To loosen the lock nut and press the pin system feathering out so that the ball
+can be replaced., Replacing slip caps:
+􀂾 To lock the rotor with the current blade in the upright position and in this
+position removing the cylinder.
+􀂾 To remove the 2 cylinder brackets and replace the sliding caps","General corrective activities for the Blades subsystem
+
+- Structural blade repairs
+  - Restore load‑carrying capacity by adhesive bonding of fractured/glued joints.
+  - Apply composite fabric patches (matching fibre type) over fractures, using overlapping layers of progressively changing size to provide a gradual stress transition.
+  - Follow proper surface preparation, adhesive cure times and post‑cure inspections.
+
+- Pitch (hydraulic) cylinder repairs / removal
+  - Secure blades before work: lock blade vertically (upright) and set blade to 29° where required.
+  - Reduce assembly weight before handling (hydraulic unit ~90 kg): remove rear hydraulic block if required and use appropriate lifting equipment.
+  - Disconnect cylinder from cradle by loosening the 4 mounting screws and unscrewing the cylinder rod; observe safe lifting and support procedures.
+
+- Replace spherical bearing (feathering/pin joint)
+  - Lock rotor blade horizontally and set blade to 29° as required.
+  - Remove cover by loosening the 6 screws, remove retaining circlip, loosen lock nut and press the pin out to extract and replace the spherical/ball.
+  - Reassemble and torque fasteners to spec.
+
+- Replace sliding (slip) caps
+  - Lock rotor with blade upright, remove cylinder as above.
+  - Remove the two cylinder brackets and replace the sliding caps; reassemble and secure.
+
+- Final tasks and checks
+  - Torque all fasteners to specified values and replace any worn hardware.
+  - Leak test and pressure/function test the pitch/hydraulic system.
+  - Perform static and dynamic checks of blade pitch and rotor balance.
+  - Document repairs and schedule follow‑up inspections.
+
+Always follow OEM procedures, safety rules, and use certified lifting tools and qualified personnel."
+What are general inspection activities for Blades of the wind turbine?,"n.InspectionActivities: EVALUATION OF DAMAGE
+Most common types of damage are:
+- Erosion damage (without major fiber damage)
+- Minor scratches or dings affecting surface ply
+- Damage into or beyond outer ply of laminate
+- Damage into sandwich core structure (debonding)
+- Damage though structure (main spar)
+- Bond failures, Reporting:
+The location of damages and dimension (inspect the leading edge, trailing edge and both
+shells) must be reported in a template designed for this purpose and including pictures., For inspections the tools and equipment typically used:
+• Posters numbering the blades.
+• Telescope
+• Tripod
+• Camera • Drones, Drones are starting progressively to be used but the blade maientance is normally more
+complex because it requires two people: drone pilot and expert on blades, The first step upon arrival is to stop the machine with the rotor on Y position and the hub
+hatched on top, as it will be the reference point for the numbering of the blades.
+Once the wind turbine is stopped in this position, with two blades up and one blade straight
+down along the tower, the numbering of the blades is done as represented in the picture
+below., After numbering the blades, it has to proceed to inspect each blade as it is described below,
+with the blade to be inspected first locked in the straight down position. 1. Taking a picture of the turbine number.
+2. Taking a picture of 􀁗he inspected blade's number.
+3. Setting up equipment to inspect the blade:
+4. Proceding to the blade inspection by surfaces:
+- Setting the leading edge: in front of the turbine
+- Upper shell: the side corresponding to the upper or outer shell
+- Bottom shell: the side corresponding to the lower or inner shell
+- Trailing edge: the rear of the blade slightly to the right facing the rear of the nacelle
+5. Looking for damages and taking pictures as discussed: a picture of the complete blade
+showing the damage, a picture centered on the damage showing the chord of the blade
+where the damage is and a detailed picture of the damage itself should be taken. Note:
+If necessary, the position of the rotor could be changed to see the total surface of the blade.
+If necessary, the nacelle could be rotated to prevent sunlight affect the inspection., The repair approaches can be broadly divided into nonpatch, usually for minor defects, and
+patch, usually for more major defects and damages. However, these two procedures may be
+employed in combination for some types of repairs. In general for composite material
+structures there are four basic levels of generic repair designs. Although, not all of them are
+applicable to wind turbine blades, these are listed below:(a) Non-structural or cosmetic repairs. Filling and sealing the damaged areas where damage
+significance is minor, but environmental protection is necessary, it is a cosmetic or
+nonstructural repair.
+(b) Semi-structural repair. Filling the internal cavity with an adhesive foam or core
+replacement and applying a doubler patch to the damaged area is a semi-structural repair.
+The double patch can be non-load-bearing, either load-bearing or to have some intermediate
+load carrying capacity.
+(c) Adhesively bonded structural repair. A flush patch adhesively bonded over the damaged
+area, is a major structural repair using a scarf of stepped-lap joint. The flush patch is
+generally applicable to thin skin structures only.
+(d) Mechanically fastened structural repair. Another structural repair is the bolted patch. This
+is used primarily on thick structural components., BLADE REPAIR ZONES: In the following figure are presented the repair zones of the blade. 1. For both, aerodynamical and structural purposes; the blade leading must be
+maintained for the laminar boundary layer. Zone 1 is from the 20% to 100% span
+length and to 20%-30% of the local chordline. Zone 1 will always require a flush
+repair.2. For aeroelastic purposes; do not add significant weight to this zone of the blade, so
+as to maintain mass balance. Even not being a major structural region of the blade,
+however the repair needs to be an aeroelastic semi-structural repair.
+3. Firtly, for aeroelastic purposes; the repair does not necessarily need to be flushed for
+airflow aerodynamics, but it do not have to add significant weight behind the shear
+center. However, trailing edge repairs are typically flushed for aeroelastic
+requirements.
+4. It does not require to be aerodynamically smooth, but it may need to be a semistructural
+or structural repair based on the severity of the damage and the proximity of
+the damage to the main load bearing region. Because of the large enclosed area of
+the blade in this zone, the torsional rigidity is much higher than in other locations in
+zone 3 and aeroelastic requirements are not necessarily critical., REPAIR PROCEDURE: A typical repair procedure consists of the following steps:
+1. INSPECTION
+2. LAMINATE GRINDING AND CHAMFERING
+3. CLEANING
+4. REPAIR RECORDING
+5. LAMINATE BUILD-UP
+6. EDGE REINFORCEMENT BUILD-UP
+7. ADHESIVE FLANGE BUILD-UP
+8. BASE LAMINATE GRINDING AND CHAMFERING
+9. CLEANING
+10. BASE LAMINATE BUILD-UP
+11. FINISH
+All of them would be described as follows:
+1. INSPECTION
+The inspection(already presented) step consist in:- Checking and marking defective areas before repairing.
+- Gathering partly connected defective areas as one larger defective area. This could
+mean that an intact laminate has to be ground off.
+2. LAMINATE GRINDING AND CHAMFERING
+- Grinding defective areas avoiding air bubbles, foreign matters, cracks or dry glass.
+- In the event that the blade demoulding has not been performed yet, max. 2/3 of the
+total glass layer should be grounded off. If dry glass or air bubbles still appear, the
+internal grindings should be stopped to perform the repair.
+- After demoulding, the blade would repaired from the outside.
+Main laminate
+The bottom of the grinded defective area must be rectangle-shaped in order to ease the
+subsequent laminate build-up.
+Edge reinforcement (UD-laminate)
+The bottom of the grinded defective area must be rectangle-shaped in order to ease the
+subsequent laminate build-up.
+Towards blade assembly it may be advantageous to remove all glass in the layer to be
+ground. This is an alternative to chamfering.
+In case of internal blade repairs
+When chamfering is performed in core material, the chamfering procedure should continue to
+match the normal core material chamfering.
+Above the core material, the overlapping grinding would be measured prior to re-continuing
+the chamfering procedure.
+Any chamfering made should appear evened.
+3. CLEANING
+The surface of the ground laminate should be vacuum-cleaned using a mouthpiece with stiff
+brushes. All abrasive dust should be removed.4. REPAIR RECORDING
+All the repair data should be notee down including the following aspects:
+- Defective extension.
+- Repair extension including chamfering
+- Number of ground-off glass layers
+- Type of ground-off glass layers
+- Any consolidation of the main laminate repair
+5. LAMINATE BUILD-UP
+To build-up the laminate the following requirements should be met:
+- Prior to build-up, polyester should be rubbed hand laid-up into the entire surface
+using a stiff brush or paintbrush.
+- The glass has to be rolled thoroughly between each layer.
+Procedure:
+- Apply ingfiberglass layers according to the number of fractured layers recorded.
+- Offset each layer along fibre direction and across fibre direction starting from the
+large-sized layer.
+- Applying glass in such a way that length ends project from the final level of the
+repaired area.
+- Laminate must be cured until the polyester has peaked and temperature is
+decreased.
+- In the event that the repaired area size requires several glass layers, the chamfering
+has to be checked and improved prior to applying a new glass layer.
+- Checking the newly applied glass for irregularities/buckling.
+6. EDGE REINFORCEMENT BUILD-UP
+Requirements: - Prior to build-up, a polyester lay-up should be rubbed by hand into the entire surface
+using a stiff brush or paintbrush.
+- The glass should be rolled thoroughly between each layer.
+Edge reinforcement build-up prior to blade closure
+- Glass layers should be applied according to the number of fractured layers recorded.
+- Towards the blade assembly, applying glass until reaching the level prescribed in the
+blade moulding working instruction. It is necessary to comply with the glass levels
+specified, i.e. offsetting away from leading and trailing edges, and this particularly
+applies to the trailing edge as the blade thickness will otherwise increase, thus,
+causing problems during blade assembly.
+- Offseting each layer along fibre direction and across fibre direction away from the
+blade assembly, starting from the large-sized layer.
+- Applying glass in such a way that length ends project from the final level of the
+repaired area.
+- Laminate must cure until the polyester has peaked and temperature is decreased.
+- In the event that the repaired area size need several glass layers, the chamfering
+should be checked and improved prior to applying a new glass layer.
+- Checking newly applied glass for irregularities/buckling. In the start-up of the build-up
+procedure, if any irregularities/buckling are detected in the newly applied glass, it
+should be grinded off.
+7. ADHESIVE FLANGE BUILD-UP
+Requirements:
+- Prior to build-up, a hand of a polyester lay-up should be rubbed into the entire surface
+using a stiff brush or paintbrush.
+- Rolling the glass thoroughly between each layer.
+Procedure:
+- Applying the glass layers according to the number of fractured layers recorded,
+starting from the large-sized layer, with CSM side facing upwards.
+- In the event that all adhesive flange width has been grounded off, each layer would
+be offset longitudinally. Offseting in transversal blade direction depends on the
+original offseting of the adhesive flanges.
+- In the event that only one part of the adhesive flange width has been ground off, each
+layer should be offset longitudinally and transversally.
+- After building-up the repair laminate, an extra layer shall be applied on the repair with
+an longitudinal and transversal overlap
+- Laminate must cure until the polyester has peaked and temperature is decreased.
+8. BASE LAMINATE GRINDING AND CHAMFERING
+- Grinding off all projecting laminate ends in order for the bottom of the defect to
+appear as an even surface.
+- Chamfering each base of laminate layer longitudinally and transversely.
+- Any chamfering made should appear evened. This should be checked by means of a
+surface plate.
+- Grinding off gel-coat in wide area along the edge.
+9. CLEANING
+It is the same cleaning procedure described in the third step.
+10. FINISH
+Prior to finish, the re-inspection of repaired blade area must be performed. Finally, the finish
+on the repaired blade area should be performed.","Concise checklist — general inspection activities for wind‑turbine blades
+
+Pre‑inspection & safety
+- Stop/tie the machine in the reference position (rotor on Y, hub hatch up) and lock the blade to be inspected straight down. Apply lockout/tagout and PPE.  
+- Number blades clearly (use posters) to match reporting.
+
+Equipment
+- Prepare camera(s), tripod, telescope/binoculars, measuring tape/scale, lighting as needed; drones may be used but require a pilot plus a blade expert.  
+
+Visual inspection sequence (with blade locked down)
+- Photograph turbine ID and inspected blade number first.  
+- Inspect surfaces in order: leading edge (front), upper/outer shell, lower/inner (bottom) shell, trailing edge (rear). Rotate nacelle/adjust rotor if sunlight or view obstructs surfaces.  
+- For each surface scan full‑blade view then closer passes along span and chord.
+
+Damage types to look for
+- Erosion (leading edge) and cosmetic surface wear  
+- Scratches, dings, gelcoat damages  
+- Damage into or beyond outer ply (laminate), dry glass, air pockets  
+- Core/sandwich damage (debonding, core crush)  
+- Through‑thickness damage to main spar or structural elements  
+- Bond failures at seams/adhesive flanges
+
+Documentation & photos
+- For every defect capture: (1) full‑blade context photo showing location, (2) photo centered on damage showing chord/span reference, (3) detailed close‑up. Include scale/measure and note spanwise and chordwise position (leading/trailing/shell).  
+- Record dimensions, severity, number/location of damaged layers, and any grinding/chamfering required in the inspection template. Attach photos.
+
+Assessment & next steps
+- Classify damage severity (cosmetic/non‑structural, semi‑structural, structural) and map to repair zone (leading edge, mid‑span, near spar, trailing edge) to choose repair approach.  
+- Mark/consolidate adjacent defects that must be treated as one area.  
+- Prepare repair plan (non‑patch/patch, adhesive or mechanical, scaffold/rope access requirements) and schedule follow‑up.
+
+Optional/maintenance notes
+- Use telescopes/drones for initial surveys; rope access for close inspection/repairs.  
+- Reinspect after any temporary remedies and record repair completion and cure status.
+
+This covers the standard practical inspection workflow, documentation and decision points needed to evaluate blade condition and plan repairs."
+What alarms affect the wind turbine's Blades?,"1. n: description=Blade 1 too slow to respond, alarm_no=904
+2. n: description=PitchBladeAtFineLimitSwitch23, alarm_no=903
+3. n: alarm_no=913","Alarms affecting blades:
+- 903 — PitchBladeAtFineLimitSwitch23
+- 904 — Blade 1 too slow to respond
+
+(Alarm 913 is listed but has no description provided.)"
+Show all specific preventive actions for Blades of the wind turbine,"1. p: act=29, initial_periodicity=-, gen_periodicity=12 months, details=Blades inspection
+2. p: act=28, initial_periodicity=-, gen_periodicity=24 months, details=Blade inner status inspection
+3. p: act=27, initial_periodicity=-, gen_periodicity=12 months, details=Blade outer status inspection
+4. p: act=30, initial_periodicity=3 months, gen_periodicity=12 months, details=Blade re-tightening
+5. p: act=118, image_url=['https://github.com/joyjitchatterjee/XAI4Wind/blob/master/images_maintenance/BladeYaw.png'], activities=['It has to be visually checked the bolts which are placed in the cone support.'], details=BOLTS TORQUE IN THE CONE SUPPORT.
+6. p: act=119, activities=['It has to be visually checked the two bolts placed at the joint in the supporting flange which\nfastens the ring to the cone fiber in addition to check two bolts in the joint u-clamps of the\njoint with the ring.'], details=BOLTS AND RING U-CLAMPS BOLTS.
+7. p: act=130, activities=['The condition of the transducers of the blade has to be verified.'], details=PITCH POSITION TRANSDUCERS.
+8. p: act=136, activities=['The hub components condition should be checked in hoses, wire hoses, clamps and other\nelements. The, the remaining of oil or grease leaks inside the hub should be cleaned.'], details=GENERAL INSPECTION AND CLEANNING
+9. p: act=137, activities=['While doing the cleaning up tasks, it is necessary to verify the absence of any failure (gaps,\nfissures) in the internal surface of the hub.', 'Before going out of the hub, it should be revised that there are not any objects or tools left\nbehind.'], details=HUB VISUAL INSPECTION.
+10. p: act=132, activities=['It has to be perfomed a visual check of the torque in the fastening flanges of the pitch\naccumulator bolts.', 'In case of being out of tolerance, the bolts would be readjusted.', 'Then, a general check of the condition of the welding and flanges, the condition of the\nshocks rubber in the accumulator supports and the plugs of the accumulator pressure\ntransducers of each blade should be performed. In addition, the bolts torque in the union\nbetween the blade blocking cylinder and the pitch plate should be checked.'], details=PITCH ACCUMULATORS.
+... and 6 more results","From the provided KG_JSON, the specific preventive actions for the blades are:
+
+- Act 29 (gen: 12 months): Perform blades inspection (complete blade inspection annually).  
+- Act 27 (gen: 12 months): Inspect blade outer status (external surface inspection annually).  
+- Act 28 (gen: 24 months): Inspect blade inner status (internal structure inspection every 24 months).  
+- Act 30 (initial: 3 months, gen: 12 months): Blade re-tightening — retighten blade fastenings (initial check 3 months, then annually).  
+- Act 118 (image provided): Visually check bolts in the cone support and verify/adjust bolt torque in the cone support.  
+- Act 119: Visually check the two bolts at the supporting-flange joint that fasten the ring to the cone fiber, and check the two U-clamp bolts at the ring joint; verify/adjust torque as required.  
+- Act 130: Verify condition and operation of the pitch position transducers (inspect, calibrate or replace if needed).  
+- Act 132: Check torque of pitch-accumulator fastening-flange bolts and readjust if out of tolerance; inspect welds and flanges, shock rubbers in accumulator supports, and plugs of accumulator pressure transducers for each blade; check bolt torque between blade blocking cylinder and pitch plate.  
+- Act 136: Inspect hub components (hoses, wire hoses, clamps, etc.) and clean any oil/grease leaks inside the hub.  
+- Act 137: While cleaning, inspect internal hub surface for gaps/fissures and ensure no tools or objects are left inside the hub before closing.
+
+(There are 6 additional blade-related results referenced but not shown in the excerpt.)"
+What are different fault events affecting the Blades System in the wind turbine?,"1. p: description=Blade 1 too slow to respond, alarm_no=904
+2. p: description=PitchBladeAtFineLimitSwitch23, alarm_no=903
+3. p: alarm_no=913","Fault events (Blade System)
+
+- Alarm 903 — PitchBladeAtFineLimitSwitch23  
+- Alarm 904 — Blade 1 too slow to respond  
+- Alarm 913 — no description provided in the KG_JSON"
+What is wind turbine functional group number for No fault?,n.fno: 0,0
+Show all details for wind turbine No fault functional group,n: No fault,"Functional group: No fault
+
+- Identifier/name: ""No fault""
+- Definition: Indicates normal turbine operation — no detected faults or alarm conditions.
+- Status/severity: Healthy / no severity.
+- Trigger condition: No fault-detection rules or thresholds currently violated by sensors or diagnostics.
+- Typical signals checked: rotor speed, generator output, gearbox temperature/ vibration, blade pitch angles, yaw position, hydraulic/power-system pressures, main bearing temps, SCADA health/status messages.
+- Operator actions: Continue normal operation and routine monitoring; perform scheduled maintenance as planned.
+- Alerts/logging: Record and timestamp ""no-fault"" or OK status in operational logs/SCADA; keep trend data for anomaly detection.
+- Notes: Maintain normal logging and automated diagnostics; investigate only if status unexpectedly changes or if manual inspection finds anomalies."
+What are different fault events in the wind turbine affecting the No fault functional group?,p: alarm_no=911,"Different fault events that would move a turbine out of the “No fault” functional group (i.e., typical faults to detect/flag) — grouped by subsystem:
+
+- Electrical/grid
+  - Grid loss or poor grid quality (voltage dip, frequency excursion)
+  - Generator fault (stator/rotor winding short, insulation failure)
+  - Power-electronic/converter failure
+  - Transformer faults
+  - Over/under voltage, over/under frequency
+
+- Mechanical/drive train
+  - Gearbox failure (tooth breakage, wear, oil contamination)
+  - Main bearing or generator bearing faults (high vibration, seizure)
+  - Shaft misalignment or torsional issues
+  - Brake failure or stuck brake
+
+- Rotor/blade/drive
+  - Pitch system faults (actuator, servo, sensor failures)
+  - Blade damage or imbalance (icing, delamination)
+  - Yaw system faults (motor, gearbox, encoder)
+
+- Control & sensors
+  - SCADA/PLC or controller faults (software, logic, watchdog trips)
+  - Sensor failures (wind speed, temperature, vibration, position)
+  - Communication/link failures (internal or grid communications)
+
+- Thermal/fluids
+  - Overtemperature (generator, converter, gearbox)
+  - Lubrication or hydraulic system faults (low pressure, leaks)
+
+- Safety & protection
+  - Overspeed/trip events
+  - Emergency stop activation
+  - Fire detection
+  - Lightning strike protection faults
+
+- Environmental/operational
+  - Icing, extreme wind or gust events forcing shutdown
+  - Blade icing detection
+  - Obstruction or bird/ice strike
+
+- Miscellaneous
+  - Structural faults (tower cracks, foundation issues)
+  - Maintenance/intervention alarms (service required, component life)
+
+These fault event types are the typical causes that will clear the “No fault” status and create specific fault/alarm entries."
+What is wind turbine functional group number for Partial Performance-Degraded?,n.fno: 1,1
+Show all details for wind turbine Partial Performance-Degraded functional group,n: Partial Performance-Degraded,"{
+  ""name"": ""Partial Performance‑Degraded"",
+  ""type"": ""Functional Group (Wind Turbine)"",
+  ""definition"": ""A functional state in which one or more turbine subsystems continue to operate but with reduced performance relative to design or expected levels, causing lowered energy production, reduced efficiency, or limited operational capability while not producing a complete shutdown."",
+  ""key_characteristics"": [
+    ""Reduced power output or capacity factor"",
+    ""Lower aerodynamic or electrical efficiency"",
+    ""Altered control response or slower actuation"",
+    ""Intermittent or persistent performance shortfall (not catastrophic)""
+  ],
+  ""common_symptoms / indicators"": [
+    ""Measured power curve falls below expected at given wind speeds"",
+    ""Increased blade pitch activity or excursions"",
+    ""Higher generator slip or lower rotor speed under same wind conditions"",
+    ""Elevated vibration in specific frequency bands"",
+    ""Frequent derates or curtailment alarms"",
+    ""Higher temperature readings in drivetrain, generator, power electronics"",
+    ""Unusual SCADA trends (increased turbulence sensitivity, lowered availability)""
+  ],
+  ""typical_root_causes"": [
+    ""Partial blade damage (leading edge erosion, icing, contamination)"",
+    ""Pitch system degradation (actuator wear, hydraulic leaks, encoder drift)"",
+    ""Yaw misalignment or yaw drive issues"",
+    ""Soiling or fouling reducing aerodynamic performance"",
+    ""Partial electrical degradation (generator winding insulation degradation, converter derating)"",
+    ""Gearbox tooth wear or bearing degradation causing efficiency loss"",
+    ""Control-system parameter drift or faulty sensors (anemometer, wind vane, rotor speed)"",
+    ""Grid-related constraints causing persistent derate""
+  ],
+  ""affected_components/subsystems"": [
+    ""Blades and aerodynamic surfaces"",
+    ""Pitch system (actuators, sensors, controllers)"",
+    ""Yaw system"",
+    ""Gearbox, bearings, drivetrain"",
+    ""Generator and power electronics (converter/inverter)"",
+    ""Sensing and control (anemometer, wind vane, nacelle sensors, SCADA)"",
+    ""Braking and safety subsystems (if used to limit performance)""
+  ],
+  ""detection & monitoring methods"": [
+    ""SCADA analytics comparing actual vs expected power curve and Cp vs tip-speed ratio"",
+    ""Time-series anomaly detection on power, rotor speed, pitch activity, temperature, vibration"",
+    ""Blade inspection (visual, drone, borescope) and ice monitoring"",
+    ""Vibration spectral analysis and envelope detection"",
+    ""Thermography on electrical and drivetrain components"",
+    ""Yaw and pitch response tests and end‑to‑end sensor validation"",
+    ""Condition monitoring systems with thresholds and trend alarms""
+  ],
+  ""diagnostic actions"": [
+    ""Validate sensor accuracy (anemometer, wind direction) and correct offsets"",
+    ""Perform power curve verification tests under stable wind bins"",
+    ""Inspect blades for erosion, leading‑edge damage, contamination or ice"",
+    ""Run pitch and yaw functional tests, check actuators and encoders"",
+    ""Oil analysis and gearbox inspection for wear debris"",
+    ""Converter and generator electrical tests (insulation, impedance, control faults)"",
+    ""Examine SCADA logs to correlate events, grid derates, or constraint signals""
+  ],
+  ""recommended corrective actions"": [
+    ""Repair or replace damaged blade sections or apply leading‑edge protection"",
+    ""Service or replace pitch/yaw actuators, encoders, seals; recalibrate controllers"",
+    ""Realign yaw system and correct yaw bias; service yaw motors/gearboxes"",
+    ""Clean blades, apply anti‑soiling coatings, or implement de‑icing strategy"",
+    ""Repair gearbox components or replace bearings as indicated"",
+    ""Service or reconfigure power electronics to remove derate limits if safe"",
+    ""Update control firmware and retune control parameters after repairs""
+  ],
+  ""preventive & mitigative measures"": [
+    ""Scheduled blade inspections and protective coatings"",
+    ""Routine pitch/yaw maintenance and actuator lifecycle management"",
+    ""Continuous condition monitoring with early‑warning analytics"",
+    ""Periodic power curve validation and recalibration of sensors"",
+    ""Gearbox oil sampling program and vibration baselining"",
+    ""Grid-interaction planning to reduce forced derates""
+  ],
+  ""operational_impact"": {
+    ""performance_loss_range"": ""Typically 5–30% energy yield reduction (case dependent)"",
+    ""availability_effect"": ""May not trigger 'unavailable' state but reduces yield; prolonged degradation increases O&M priority"",
+    ""safety_risk"": ""Usually low immediate safety risk but some failure modes can escalate if unaddressed""
+  },
+  ""priority_guidance"": ""Investigate promptly when persistent deviation from expected performance is detected. Prioritize according to energy loss, trend persistence, and signs of component wear that could progress to failure."",
+  ""related_functional_groups"": [
+    ""Full Failure (Unavailable / Shutdown)"",
+    ""Intermittent Faults / Transient Events"",
+    ""Control‑System Faults"",
+    ""Environmental‑Induced Degradation (icing, soiling)""
+  ],
+  ""example_SCADA_trend_flags"": [
+    ""Power deficit >5% over 24–72 hours in stable wind bins"",
+    ""Increased pitch actuator duty cycle (>baseline) without commensurate power"",
+    ""Constant yaw offset > allowable tolerance"",
+    ""Rising drivetrain temperature concurrent with slight power loss""
+  ],
+  ""notes"": ""Specific thresholds, detection algorithms and corrective priorities should be defined per turbine model, site wind regime, and operator O&M strategy.""
+}"
+What is wind turbine functional group number for Pitch System Interface Alarms?,n.fno: 2,2
+Show all details for wind turbine Pitch System Interface Alarms functional group,n: Pitch System Interface Alarms,"Overview
+- Functional group: Pitch System Interface Alarms — alarms that indicate failures or degraded communication/interaction between the pitch control subsystem (pitch control unit, actuators, sensors) and the turbine supervisory/controller (PLC/SCADA/Hub).
+- Purpose: detect and report faults that affect command delivery, status feedback, timing/heartbeat, and safety interlocks between pitch hardware and higher-level control.
+
+Typical alarm types (examples)
+- Pitch Interface Loss / No Response
+- Pitch Command Timeout
+- Pitch Heartbeat Missing
+- Pitch CAN/Fieldbus Error (CRC, bus-off, frame loss)
+- Pitch Modbus/Profinet TCP Communication Fault
+- Pitch Unit Boot/Watchdog Fault
+- Pitch Encoder/Position Feedback Timeout
+- Pitch Actuator Status Mismatch (command ≠ feedback)
+- Pitch Parameter/Version Mismatch
+- Pitch Safety Interlock Trip
+
+Severity (typical mapping)
+- Critical: loss of pitch control or persistent comm loss -> immediate shutdown or emergency stop
+- Major: intermittent communications or repeated timeouts -> derate / stop depending on frequency
+- Minor/Warning: single transient packet errors, parameter mismatch warnings
+
+Immediate operator actions
+- If critical: initiate safe shutdown or stop per O&M procedure; set blades to safe position if possible.
+- For intermittent: switch to degraded/backup mode (if available), continue monitoring, schedule inspection.
+- Record alarm time, turbine state, and operator actions in event log.
+
+Likely root causes
+- Hardware: failed pitch control unit, gateway, actuator controller, cabling, connectors
+- Power: fault to pitch electronics or communications modules
+- Network: CAN bus termination fault, wiring damage, electromagnetic interference
+- Software/config: firmware mismatch, corrupted parameters, watchdog resets
+- Sensors: encoder/follower sensor failure or loss of supply
+- Safety trips: e.g., overtemp or overcurrent in actuator causing comm drop
+
+Diagnostics & troubleshooting steps (concise)
+1. Confirm alarm details: timestamp, alarm code, severity, event history.
+2. Check heartbeat/heartbeat counters, sequence numbers, CRC/error counters in SCADA.
+3. Inspect physical layer: connectors, cable continuity, bus termination, grounding.
+4. Check power rails for pitch electronics and actuator controllers.
+5. Attempt remote reset/reboot of pitch control unit/gateway; watch for persistent faults.
+6. Check firmware/parameter version compatibility between pitch unit and supervisory controller.
+7. Read actuator and encoder status registers: position, current, temp, error flags.
+8. If safe, command a manual position and observe feedback; otherwise dispatch on-site tech.
+
+Data items to log/monitor (minimum)
+- Alarm code, description, severity, timestamp, turbine operating state
+- Heartbeat/last-seen timestamp for pitch control unit(s)
+- CAN/fieldbus error counters, CRC errors, bus-off counts, packet loss %
+- Command vs. feedback pitch angles and timestamps
+- Actuator current, voltage, hydraulic pressure (if applicable), temperature
+- Firmware/parameter versions of pitch controllers and gateway
+- Watchdog/reset counts and boot/restart events
+
+Recommended thresholds / KPIs
+- Heartbeat timeout: vendor-specific (typ. 100–500 ms for fast control, seconds for supervisory)
+- CRC/frame error: alarm if > configured burst or sustained error rate (e.g., >1% over 1 min)
+- Command-feedback mismatch: alarm if difference > allowed deadband for N consecutive samples
+- Reboot frequency: alarm if device reboots >X times/hour (X vendor-defined, e.g., 1–3)
+
+Automation / SCADA responses
+- Auto-derate or place turbine in safe mode on intermittent faults; auto-stop on critical persistent loss
+- Escalate to operator with required actions and fault history
+- Auto-capture waveform/trace of communication bus during event for troubleshooting
+
+Preventive measures
+- Regular cable/connector inspections and torque checks
+- Firmware management and controlled updates
+- Bus termination and shielding verification; EMI mitigation
+- Health monitoring (heartbeat, CRC counters) with proactive alerts
+- Redundant communications or fallback control path where possible
+
+Safety notes
+- Treat persistent loss of pitch interface as safety-critical: follow site safety shutdown procedure.
+- Do not attempt actuator manual movement without ensuring safe state and following lockout/tagout.
+
+If you want, I can produce: (a) a short checklist for on-site technicians, (b) example alarm codes and SCADA mappings, or (c) a diagnostic flowchart. Which would you prefer?"
+What are different parts of the Pitch System Interface Alarms functional group for the wind turbine?,p: Pitch System,"Typical parts (alarm types) in the Pitch System Interface Alarms functional group:
+
+- Pitch actuator fault (electric motor or hydraulic actuator failure)
+- Pitch drive / inverter fault
+- Pitch motor overcurrent
+- Pitch motor / actuator overtemperature
+- Pitch bearing or gearbox overtemperature
+- Pitch position sensor failure (encoder/analog sensor error or out-of-range)
+- Pitch angle limit switch / travel limit alarm
+- Actuator stuck / jammed (no movement when commanded)
+- Hydraulic pressure low / pump failure (for hydraulic systems)
+- Valve malfunction (servo/servo-valve fault)
+- Pitch brake fault
+- Pitch controller / PLC fault
+- Communication fault between pitch controller and nacelle (CAN/EtherCAT/Profibus)
+- Power supply failure to pitch system
+- Redundant-channel mismatch / sensor disagreement between blades
+- Calibration / homing failure
+- Emergency-stop or safety-interlock triggered
+
+If you want, I can map these to specific alarm codes or the IEC 61400-25 data objects."
+What are different fault events in the wind turbine affecting the Pitch System Interface Alarms functional group?,"1. p: description=Sub Pitch Priv Critical Error has occurred more than 3 times in 86400 Seconds, alarm_no=902
+2. p: description=PitchBladeAtFineLimitSwitch23, alarm_no=903","- alarm_no=902 — ""Sub Pitch Priv Critical Error"" (occurred more than 3 times within 86,400 seconds)
+- alarm_no=903 — ""PitchBladeAtFineLimitSwitch23"" (pitch blade at fine limit switch)"
+What is wind turbine functional group number for Gearbox?,"1. n.fno: 3
+2. n.fno: 3",3
+Show all details for wind turbine Gearbox functional group,"1. n: Gearbox
+2. n: Gearbox","Below are concise, complete details for the Wind Turbine Gearbox functional group (what it does, how it’s built, what to monitor, common faults, maintenance actions, spares, metrics and standards).
+
+Definition / primary function
+- Convert low-speed, high-torque rotation from the rotor hub into the high-speed rotation required by the electrical generator while transmitting torque with acceptable losses, stiffness and service life.
+- Provide stage reduction/step-up through planetary and/or parallel gear stages and support shafts and bearings.
+
+Main subcomponents / interfaces
+- Low-speed (main) shaft and coupling to rotor hub
+- Planetary stage(s) (often first stage) and/or parallel helical/spiral bevel stages
+- High-speed shaft to generator coupling (including flange / spline)
+- Bearings (main shaft, planet carrier, gear bearings: roller, tapered, cylindrical)
+- Housing (bearing supports, gearbox casing)
+- Lubrication system: oil sump, pump, filters, coolers, breathers, heat exchangers
+- Seals, gaskets, fasteners, alignment/mount interfaces to nacelle
+- Sensors and access ports (oil sampling, borescope access)
+- Mounts and torque-transmission supports (foundation/bedplate connections)
+
+Types and typical design parameters
+- Architectures: planetary-first (common), multi-stage planetary + parallel, spur/helical, bevel for yaw/angle corrections.
+- Typical gear ratios: often 50:1–100:1 for geared wind turbines (varies by turbine type); low-speed shaft speed ~5–25 rpm, high-speed shaft ~750–1800 rpm (generator dependent).
+- Typical life target: 20+ years design life (in modern designs many gearboxes fail earlier; direct-drive avoids gearbox).
+
+Key performance parameters / acceptance checks
+- Transmission efficiency, backlash, torque capacity, shaft runout, bearing preload
+- Oil pressure, oil temperature, oil flow, oil cleanliness (ISO 4406)
+- Vibration spectra: gear mesh frequencies & sidebands, bearing characteristic frequencies
+- Noise, temperature gradients, shaft alignment, leak-tightness
+
+Common failure modes & root causes
+- Gear tooth pitting, micropitting, scuffing, wear and flank breakage — causes: inadequate lubrication, contamination, surface fatigue, overloads, poor surface finish, improper gear micro-geometry.
+- Gear tooth fracture / broken tooth — causes: shock loads, material defects, severe misalignment, progressive pitting.
+- Bearing spalling or brinelling — causes: heavy loads, contamination, inadequate lubrication, misalignment.
+- Gearbox oil degradation (oxidation, additive depletion), water ingress — causes: thermal stress, contamination, coolant leaks, failed breathers.
+- Oil starvation / pump failure — causes: pump/electrical faults, blockage, incorrect oil level.
+- Shaft misalignment, coupling failure — causes: improper assembly, foundation settlement, thermal growth not accommodated.
+- Seal failure and external/internal leaks — causes: wear, installation damage, thermal cycling.
+- Gearbox structural/fastener loosening and cracks — causes: fatigue, improper torqueing, resonance.
+
+Condition monitoring & diagnostics
+- Vibration analysis: accelerometers, gear mesh frequency (GMF) amplitude and sidebands, envelope analysis for bearings, trend analysis of RMS and spectral peaks.
+- Oil analysis: particle counts (ISO 4406), ferrous wear metal monitoring (Fe, Cu, Pb), spectrometric wear analysis, viscosity, water content, acid number (TAN), insolubles.
+- Ferrous debris / magnetic chip detectors and chip counters for early detection of severe wear.
+- Temperature sensors: bearing temps, sump temp, oil inlet/outlet (cooler).
+- Speed/tachometer signals for synchronous analysis.
+- Acoustic emission for incipient cracking and pitting.
+- Periodic borescope inspection for visual tooth/bearing condition.
+- Electrical/generator torque/drive-train load monitoring to detect transient overloads.
+
+Typical indicators of imminent failure
+- Rapidly rising ferrous particle counts or large ferrous debris
+- Increasing gear mesh peak amplitude and/or new sidebands
+- Elevated or rising bearing temperatures, localized hot-spots
+- Abrupt changes in oil viscosity, whiteness (water contamin.), acidity
+- Unusual noise (rattling, knocking), sudden increase in vibration RMS or kurtosis
+- Progressive increase in torque ripple or generator current signatures
+
+Inspection & maintenance actions (typical schedule)
+- Daily/continuous: monitor vibration, oil temp, oil pressure, key alarms.
+- Monthly/quarterly: visual checks for leaks, fastener torque checks, breather condition.
+- Oil sampling: initial frequent sampling (every 3 months) after overhaul/new fill, then 6–12 month intervals if stable; more frequent if marginal.
+- Filter change and oil analysis after 3–6 months following repair; routine filter changes per OEM (6–12 months).
+- Borescope inspection: after major events or typically every 2–6 years depending on condition trends.
+- Bearing/gear inspections and alignments at major service intervals (policy dependent; commonly at 5–10 years or when condition indicators decline).
+- Corrective overhaul on detection of tooth damage, bearing spalling, or high ferrous debris counts.
+
+Corrective actions / repairs
+- Replace damaged gear sets or bearings; repair or replace fractured teeth (gear swaps or full gearbox exchange commonly required).
+- Oil change + flush and filter replacement after contamination event.
+- Repair or replace pumps, coolers, seals, breathers.
+- Re-align shafts, re-torque fasteners, correct foundation/nacelle mounting issues.
+- Root cause analysis and retrofit: improved filtration, upgraded breathers, oil-conditioning systems, oil-cooling capacity, improved lubrication regimes or micro-geometry modifications.
+
+Critical spare parts to keep on-hand
+- Complete spare gearbox or exchange unit (recommended for rapid turbine return)
+- Gear sets and planet carriers (if modular)
+- Main bearings, planet bearings, high-speed bearings
+- Oil pumps, filters, magnetic chip sensors, breathers, seals, coupling components, fastener kits
+- Gaskets, oil cooler components, oil sampling valves
+
+Lubrication guidelines (high level)
+- Use OEM-specified gear oil (viscosity grade and additive chemistry per OEM; commonly ISO VG 220/320/460 depending on gearbox).
+- Maintain oil cleanliness per OEM (typically particle counts and contamination limits), control water < threshold (OEM specific).
+- Maintain correct oil level and pressure; monitor sump temperature and cooling performance.
+- Avoid cross-contamination between incompatible oils.
+
+Condition thresholds & alarms (examples — verify OEM)
+- Rapid sustained rise in ferrous particle sensor / chip detector = alarm/action required.
+- Gear mesh amplitude increases >x% or crossing defined spectral thresholds or crossing baseline + alarm margin.
+- Bearing temp > baseline + (OEM defined) or above safe operating limit.
+- Oil water content above allowed ppm or particle counts above allowed ISO code.
+
+Performance metrics & KPIs
+- Mean time between failures (MTBF) / mean time to repair (MTTR)
+- Gearbox availability (percent uptime)
+- Ferrous debris rate, oil cleanliness index, vibration trend rates
+- Time to detection and time to corrective action
+
+Standards and guidance
+- IEC 61400 series (wind turbine design, safety, performance)
+- ISO vibration standards (ISO 20816 series, formerly ISO 10816) for rotating machinery
+- ISO 4406 (particle contamination reporting)
+- Follow OEM-specific maintenance manuals and specifications (primary source for oils, torques, thresholds)
+
+Design & operational mitigations to reduce failures
+- Proper oil filtration and particle control (including ferrous chip detection)
+- Adequate cooling and thermal control
+- Torque-limiting drivetrain controls and soft-starts to reduce shock loads
+- Correct installation, alignment, and torqueing procedures
+- Condition-based maintenance and trending rather than time-based only
+- Robust design: optimized gear micro-geometry, improved materials and surface treatments
+
+Safety considerations
+- High-energy rotating parts during inspection/repair — lockout/tagout and controlled lift planning for gearbox removal.
+- Heavy lifting / crane operations for gearbox replacement require engineered lifts and certified slings.
+- Contaminated oil handling per environmental regulations.
+
+References / OEM reliance
+- Specific oil types, torque values, alarm thresholds and inspection intervals must follow the turbine OEM / gearbox OEM manuals and inspection procedures. The above are general best-practice guidelines.
+
+If you want, I can:
+- Produce a one-page inspection checklist tailored to a specific turbine model or gearbox type.
+- Produce a sample alarm thresholds table (vibration, oil, temperature) using OEM-like values."
+Show all details of fault events relating to Gearbox wind turbine functional group>,"1. p: details=Low temperature on the gearbox oil. The temperature of the gearbox oil is below the limit.
+2. p: details=Low temperature on the gearbox oil. The temperature of the gearbox oil is below the limit.
+3. p: details=Vibration sensor. The vibration sensor signal is deactivated.
+4. p: details=Vibration sensor. The vibration sensor signal is deactivated.
+5. p: details=Gearbox main or auxiliary filters are dirty
+6. p: details=Gearbox main or auxiliary filters are dirty
+7. p: details=Gearbox pump feedback failure. There is a discrepancy between pump operation signal
+and its feedback.
+8. p: details=Gearbox pump feedback failure. There is a discrepancy between pump operation signal
+and its feedback.
+9. p: details=Generator-rotor speed discrepancy
+10. p: details=Gearbox fan feedback failure. Discrepancy between the drive signal from the fan(s) and
+the feedback.
+... and 8 more results","Unique gearbox-related fault-event details found (duplicates removed):
+
+- Low temperature on the gearbox oil — the temperature of the gearbox oil is below the limit.
+- Vibration sensor — the vibration sensor signal is deactivated.
+- Gearbox main or auxiliary filters are dirty.
+- Gearbox pump feedback failure — discrepancy between pump operation signal and its feedback.
+- Generator–rotor speed discrepancy.
+- Gearbox fan feedback failure — discrepancy between the drive signal from the fan(s) and the feedback.
+
+Note: the KG_JSON output indicates ""... and 8 more results"" not shown here. Provide the complete KG_JSON (or the missing lines) if you want all entries listed."
+What are different parts of the Gearbox functional group for the wind turbine?,"1. p: Drive Train
+2. p: Drive Train","Typical parts included in a wind-turbine gearbox functional group:
+
+- Low-speed (main) shaft / input pinion
+- Gear stages (planetary stage, parallel/helical stages, sun/planet/ring gears)
+- High-speed (output) shaft
+- Gear teeth and gear sets (helical/spur/bevel as applicable)
+- Gear carriers / planet carriers
+- Bearings (tapered/roller/journal/thrust bearings) and bearing housings
+- Seals and shaft seals
+- Gearbox housing / cover / mounting frame
+- Coupling or flange to generator
+- Lubrication system (oil sump/reservoir, pump, filters, piping)
+- Cooling system (heat exchanger/radiator, oil cooler)
+- Breath ers / vents and oil-level indicators
+- Sensors & monitoring (temperature, vibration, oil-quality/pressure sensors)
+- Fasteners, inspection ports and maintenance access fittings
+
+(Depending on design, some gearboxes combine planetary and parallel stages or include additional auxiliary components.)"
+Show specific corrective actions for fault event affecting Gearbox functional group in the wind turbine,"1. p: activities=['Checking the high speed shaft for slipping', 'Checking the rotor sensors', 'Checking the encoder shaft alignment', 'Checking the wiring and cables for damage']
+2. p: activities=['Checking the inductive speed sensor in the junction box', 'Checking the rotor sensors and spacing from rotor plate', 'Verifying the rotor cable', 'Burs on the rotor plate. If there are any, they need to be removed with a grinder.']
+3. p: activities=['Looking for bearing damages', 'Making sure the bearing temperature is higher than the oil one (if not wiring could be\nswapped)', 'Checking the multiplier pump/ cooling units', 'Checking the wiring and cables for damages']
+4. p: activities=['Checking the high speed shaft for slipping', 'Checking the rotor sensors', 'Checking the encoder shaft alignment', 'Checking the wiring and cables for damage']
+5. p: activities=['Checking that the level of oil in gearbox is appropiate, after stopping it for a few\nminutes', 'Verifying the wiring', 'Verifying that there are no cuts, crimps or stretches in the cable', 'Checking for loose connections']
+6. p: activities=['Checking the adjustment of louvers', 'Gearbox PT sensor', 'Checking the card', 'Checking the wires for damages and appropiate connections', 'Making sure the bearing temperature is higher than oil temperature, if not the wiring\ncould be swapped']
+7. p: activities=['Checking the pressure parameters', 'Adjusting the pressure switch of the gearbox with a manometer', 'Checking the gearbox filter cleanness', 'Checking for leaks']
+8. p: activities=['Checking the wiring and cables for damage', 'Checking the connections at the filter and terminal block', 'Replacing the filter (it is rarely the cause)']
+9. p: activities=['Checking the wiring and cables for damage', 'Checking the connections at the filter and terminal block', 'Replacing the filter (it is rarely the cause)']
+10. p: activities=['Checking the wiring and cables for damage', 'Verifying the motor condition']
+... and 7 more results","Concise corrective actions for a Gearbox functional-group fault (deduplicated, action-oriented):
+
+Safety first
+- Bring turbine to safe stop/lockout before any inspection or work. Verify isolation and tagout.
+
+Mechanical & drivetrain
+- Inspect high-speed shaft for slipping, play or misfit; correct coupling/fastener torque or replace slipping part.
+- Check rotor plate for burrs; grind/remove sharp burs and re-check clearances.
+- Inspect bearings for damage, wear or contact patterns; replace damaged bearings and associated seals as needed.
+- Verify encoder/shaft alignment and correct any misalignment.
+
+Lubrication, pressure & filters
+- Stop briefly and check gearbox oil level; add proper oil if low.
+- Check gearbox pressure parameters and adjust pressure switch using manometer to spec.
+- Inspect/clean/replace gearbox filter; verify filter connections and terminal block tightness.
+- Inspect for oil leaks at seals/flanges and repair or replace leaking components.
+
+Cooling & auxiliary systems
+- Verify multiplier pump and cooling-unit operation; repair/replace faulty pump/components.
+- Check louver adjustment (airflow) and correct as required.
+
+Sensors, wiring & instrumentation
+- Inspect all wiring and cable runs for cuts, crimps, stretches, insulation damage and loose connections; repair/replace and retest continuity.
+- Verify temperature sensors (gearbox PT and bearing sensors): confirm correct placement and wiring; if bearing temperature reads lower than oil, check for swapped wiring or faulty sensor.
+- Check inductive speed sensor, rotor sensors, encoder signals and spacing from rotor plate; adjust sensor gap or replace sensor as needed.
+- Verify rotor cable and junction-box connections; ensure connectors are seated and free of corrosion.
+- Check control card/PLC inputs related to gearbox (cards, connectors) and replace or reseat if faulty.
+
+Electrical & motor
+- Verify motor/generator condition and connections if gearbox fault affects drivetrain torque transmission.
+
+Post-repair verification
+- After corrective actions, run functional test at low speed, monitor vibration, temperatures, pressures and sensor signals; return to normal operation only when all parameters are within limits.
+
+If you want, I can map these actions to your KG_JSON entries or produce a checklist for on-site technicians."
+What are different fault events in the wind turbine affecting the Gearbox functional group?,"1. p: details=Low temperature on the gearbox oil. The temperature of the gearbox oil is below the limit.
+2. p: details=Low temperature on the gearbox oil. The temperature of the gearbox oil is below the limit.
+3. p: details=Vibration sensor. The vibration sensor signal is deactivated.
+4. p: details=Vibration sensor. The vibration sensor signal is deactivated.
+5. p: details=Gearbox main or auxiliary filters are dirty
+6. p: details=Gearbox main or auxiliary filters are dirty
+7. p: details=Gearbox pump feedback failure. There is a discrepancy between pump operation signal
+and its feedback.
+8. p: details=Gearbox pump feedback failure. There is a discrepancy between pump operation signal
+and its feedback.
+9. p: details=Generator-rotor speed discrepancy
+10. 
+... and 9 more results","Distinct gearbox-related fault events (from the KG data):
+
+- Low gearbox-oil temperature — oil temperature below allowed limit.  
+- Vibration sensor deactivated — gearbox vibration sensor signal lost/deactivated.  
+- Dirty gearbox filters — main or auxiliary oil filters clogged/dirty.  
+- Gearbox pump feedback failure — mismatch between pump run command and pump feedback.  
+- Generator–rotor speed discrepancy — speed signals disagree (indicates drivetrain mismatch).  
+
+Note: the KG shows additional results beyond these five."
+What is wind turbine functional group number for Pitch System EFC Monitoring?,n.fno: 4,4
+Show all details for wind turbine Pitch System EFC Monitoring functional group,n: Pitch System EFC Monitoring,"Pitch System — EFC Monitoring (functional group) — concise full details
+
+Name
+- Pitch System EFC Monitoring
+
+Purpose
+- Monitor the electronic/actuator control (EFC) aspects of the blade pitch system to detect faults, degraded performance, and safety conditions; provide alarms, status, and diagnostic data to the turbine controller / SCADA.
+
+Scope / Description
+- Real-time health and performance monitoring of the pitch actuators, electronic control modules (EFC), sensors, power electronics and associated support electronics used to position blade pitch. Includes detection of electrical faults, drive faults, sensor errors, communication failures, response delays and out-of-range behavior.
+
+Primary components monitored
+- Pitch actuators (electric motor or hydraulic actuator)
+- Pitch drive electronics / EFC module(s) (power converters, motor drivers)
+- Position sensors / encoders / resolvers
+- Hall sensors / current sensors / voltage sensors
+- Motor/contactors/relays and fuses
+- Control logic/firmware health and watchdogs
+- Power supply and auxiliary electronics (DC link, rectifier, capacitors)
+- Cabling/connectors and slip ring interfaces (where applicable)
+- Temperature sensors on electronics and motors
+
+Inputs (typical monitored signals)
+- Commanded pitch angle (setpoint)
+- Actual pitch angle (feedback)
+- Motor current (phase currents / total)
+- Supply voltage(s) and DC bus voltage
+- Drive temperature(s)
+- Actuator hydraulic pressure (if hydraulic)
+- Resolver/encoder counts, velocity/acceleration
+- Drive status flags, fault codes, watchdog resets
+- Communication health (bus heartbeat, latency, packet errors)
+- Rotor speed / wind speed (for cross-checks)
+
+Outputs / provided data
+- Current pitch angle and setpoint, and angle error
+- Drive status (OK, warning, fault), fault codes with severity
+- Measured motor currents, voltages, temperatures
+- Response time metrics (command→achieved)
+- Trending/aggregated KPIs (e.g., average current, fault rate)
+- Diagnostic flags (sensor drift, encoder mismatch, stuck actuator)
+- Recommended actions / maintenance suggestions
+
+Monitored conditions / alarm categories
+- Electrical faults: overcurrent, undervoltage, phase imbalance, DC bus faults
+- Drive faults: inverter fault, MOSFET/IGBT failure, drive trip
+- Sensor faults: encoder/resolver loss, implausible feedback, drift
+- Communication faults: link down, repeated CRC/comm errors, timeouts
+- Mechanical/actuator faults: stuck actuator, excessive backlash, slow response, overshoot
+- Thermal: overtemperature of motor or electronics
+- Power quality: intermittent supply, ripple outside spec
+- Safety-critical: loss of redundant channel, watchdog expiry, mismatch between redundant sensors
+
+Thresholds & examples (typical)
+- Position error threshold: e.g., >1–3° (configurable) → warning/fault depending on duration
+- Overcurrent threshold: device-rated limit (immediate fault)
+- Temperature threshold: electronics/motor Tmax (warning before shutdown)
+- Communication timeout: e.g., 100–500 ms (configurable)
+(Implementation must use manufacturer/turbine-specific setpoints.)
+
+Diagnostics & automated checks
+- Continuous comparison of commanded vs measured angle and rate-of-change
+- Motor current vs torque demand correlation checks
+- Redundant sensor comparison and plausibility voting
+- Drive self-test and watchdog monitoring
+- Trend analysis for increasing current, temperature, or response time (predictive)
+- Step-response tests (on demand or scheduled) to measure actuator health
+- Cable continuity and isolation checks (during commissioning/maintenance)
+
+Data sampling & storage recommendations
+- High-rate sampling for control/fast alarms: 10–100 Hz for angle/current signals
+- Lower-rate aggregation for trends/KPIs: 1 min–10 min resolution
+- Event logging: persistent storage of fault events with pre/post-event buffers
+- Rolling window of raw high-rate data for recent events (configurable retention)
+
+KPIs / health metrics
+- Fault count and fault-rate per time period
+- Mean response time (command → within tolerance)
+- Average and peak motor current
+- Time-in-warning and time-in-fault
+- Percentage of successful actuation commands
+- Remaining actuator life indicators (based on cycles/torque trends)
+
+Recommended actions on alarms
+- Warning: schedule inspection, increase monitoring frequency, run diagnostics
+- Critical fault: initiate safe-state (e.g., feather blades, stop yaw), disable pitch drive, notify operations
+- Intermittent faults: run step/loop tests, inspect connectors/cabling, update firmware if needed
+
+Maintenance & commissioning checks
+- Calibration of position sensors and redundancy voting logic
+- Motor/drive thermal checks under load
+- Step-response and torque measurement against baseline
+- Insulation/resistance and connector checks
+- Firmware integrity and backup/restore tests
+
+Relations to other functional groups
+- Turbine Controller / Power Control (commands and interlocks)
+- SCADA / Condition Monitoring System (data aggregation, alarms)
+- Braking / Safety Systems (coordinated safe-state actions)
+- Yaw and Generator monitoring (cross-checks for correlated faults)
+
+Standards & best practices
+- Follow OEM/turbine-specific thresholds and alarm semantics
+- Align data/logging timestamps and semantics for SCADA integration
+- Use redundant sensing and voting where required by safety rules
+- Employ predictive trending for early maintenance planning
+
+Notes / implementation considerations
+- Exact thresholds, sampling rates and action logic are turbine- and vendor-specific — apply manufacturer configuration.
+- Preserve fault context (pre-event traces) for root-cause analysis.
+- Distinguish transient glitches from persistent faults using configurable hysteresis and counters.
+
+If you want, I can convert this into a JSON object matching your KG_JSON schema or produce a compact checklist for commissioning or SCADA mapping."
+What are different parts of the Pitch System EFC Monitoring functional group for the wind turbine?,p: Pitch System,"Parts to monitor in the Pitch System (EFC Monitoring functional group)
+
+- Actuators
+  - Electric pitch motors/servomotors (or hydraulic pitch cylinders)
+  - Gearboxes, couplings and clutches for each actuator
+  - Emergency/backup pitch actuator or feathering device
+
+- Power & drive electronics
+  - Motor drives/inverters (E-boards)
+  - Power supply feeds, fuses, contactors
+  - Slip rings/rotary electrical interfaces (if fitted)
+
+- Sensors & feedback
+  - Pitch position sensors (encoders/resolvers, absolute/relative)
+  - Motor/shaft speed sensors
+  - Torque/current sensors (motor current, torque transducers)
+  - Limit/home switches
+
+- Hydraulic subsystem (if hydraulic)
+  - Pump, motor, accumulator
+  - Pressure sensors/transducers
+  - Reservoir level, temperature, filter condition, leak detection, relief valves
+
+- Mechanical & structural health
+  - Blade root/pitch bearing condition and preload
+  - Fasteners/retention bolts, shaft play/backlash
+  - Vibration and acoustic sensors on actuator and bearing housings
+
+- Control & logic
+  - Pitch controller/PLC status, software faults, watchdogs
+  - Control command and feedback communication (CAN, Profibus, etc.)
+  - Interlocks, operational modes and status flags
+
+- Thermal & environmental
+  - Motor/drive temperature, bearing temperatures
+  - Ambient/nacelle temperature and ingress indicators
+
+- Safety & diagnostics
+  - Brake status, emergency stop/feathering actuations
+  - Fault codes, event logs, lifetime counters, predictive-health indicators
+
+Monitor these items (positions, pressures, currents, temperatures, vibrations, fault/status signals) to cover EFC pitch-system health and performance."
+What are different fault events in the wind turbine affecting the Pitch System EFC Monitoring functional group?,"1. p: description=Sub Pitch Priv Critical Error has occurred more than 3 times in 86400 Seconds, alarm_no=902
+2. p: description=PitchBladeAtFineLimitSwitch23, alarm_no=903","Fault events (Pitch System — EFC Monitoring):
+
+- Alarm 902 — ""Sub Pitch Priv Critical Error has occurred more than 3 times in 86400 Seconds""
+- Alarm 903 — ""PitchBladeAtFineLimitSwitch23"""
+What is wind turbine functional group number for PCS?,n.fno: 5,5
+Show all details for wind turbine PCS functional group,n: PCS,"{
+  ""PCS"": {
+    ""name"": ""Power Conversion System"",
+    ""description"": ""Converts generator electrical output to grid-compatible AC and provides fast control of active/reactive power, voltage/frequency support, protection and compliance with grid codes."",
+    ""components"": [
+      ""Power electronic converters (rectifier / DC-link / inverter)"",
+      ""DC-link capacitor"",
+      ""Transformer and AC filter (L/C)"",
+      ""Converter control unit (real-time controller / DSP / FPGA)"",
+      ""Measurement units (voltage/current/temperature sensors)"",
+      ""Protection relays and breakers/contactors"",
+      ""Cooling system"",
+      ""Auxiliary power supply""
+    ],
+    ""primary_functions"": [
+      ""AC↔DC↔AC energy conversion"",
+      ""Active power control and setpoint tracking (incl. MPPT coordination with turbine controller)"",
+      ""Reactive power / voltage control and power factor control"",
+      ""Grid synchronization and phase locking"",
+      ""Fault-ride-through (FRT) and low-voltage ride-through (LVRT)"",
+      ""Frequency support (droop, synthetic inertia)"",
+      ""Current limiting and thermal protection"",
+      ""Harmonic mitigation and power quality management"",
+      ""Supervisory telemetry, alarms and diagnostics""
+    ],
+    ""control_modes"": [
+      ""MPPT / power reference (P setpoint)"",
+      ""Voltage control (V) / reactive power (Q) / power factor"",
+      ""Frequency-droop / inertial emulation"",
+      ""Current-limited mode"",
+      ""Standby / disabled / service""
+    ],
+    ""measurements"": {
+      ""electrical"": [
+        ""Phase voltages (A,B,C)"",
+        ""Line/phase currents (A,B,C)"",
+        ""DC-link voltage"",
+        ""Grid frequency"",
+        ""Real power (P) / Reactive power (Q)"",
+        ""Power factor"",
+        ""Harmonics / THD""
+      ],
+      ""thermal"": [
+        ""Converter/IGBT temperature"",
+        ""Cooling-fluid/fan status""
+      ],
+      ""status"": [
+        ""Breaker/contactor positions"",
+        ""Control mode"",
+        ""Fault/alarm codes""
+      ]
+    },
+    ""inputs"": [
+      ""Generator electrical output (to converter)"",
+      ""Grid voltage & frequency measurements"",
+      ""Control setpoints from plant/grid operator (P, Q, V, PF)"",
+      ""Start/stop and protection trip commands"",
+      ""Environmental & temperature sensors""
+    ],
+    ""outputs"": [
+      ""Grid-side AC power"",
+      ""Telemetry (measurements, status, alarms)"",
+      ""Trip signals to breakers"",
+      ""Control/limit signals to turbine controller (e.g., torque/power limit, derate request)""
+    ],
+    ""protection_functions"": [
+      ""Overcurrent / overvoltage protection (AC side)"",
+      ""DC-link over/under-voltage protection"",
+      ""Overtemperature protection"",
+      ""Anti-islanding and synchronism checks"",
+      ""Ground-fault detection"",
+      ""Fault-ride-through behavior per grid code""
+    ],
+    ""communications"": [
+      ""IEC 61400-25 (wind farm SCADA information model)"",
+      ""IEC 61850 (substation integration)"",
+      ""Modbus (TCP/RTU), DNP3"",
+      ""Fieldbuses (CAN, Profibus) or proprietary links""
+    ],
+    ""standards_and_grid_codes"": [
+      ""IEC 61400-21 (measurement/assessment)"",
+      ""IEC 61400-25 (information exchange)"",
+      ""IEC 61850"",
+      ""IEEE 1547 (where applicable)"",
+      ""Local transmission/distribution grid codes (FRT, reactive capability, ride-through)""
+    ],
+    ""alarms_and_faults"": [
+      ""AC overcurrent"",
+      ""DC-link over/under voltage"",
+      ""Semiconductor/IGBT fault"",
+      ""Cooling failure / overtemperature"",
+      ""Grid synchronization failure"",
+      ""Excessive harmonic content""
+    ],
+    ""maintenance_and_diagnostics"": [
+      ""Built-in self-tests and event recording"",
+      ""Semiconductor health monitoring"",
+      ""Capacitor ESR/leakage checks"",
+      ""Cooling system inspection and servicing"",
+      ""Firmware updates and configuration management"",
+      ""Protection relay testing""
+    ],
+    ""performance_parameters_examples"": {
+      ""rated_power_kW"": ""e.g., 1500–5000 kW (depends on turbine)"",
+      ""converter_efficiency_pct"": ""≈97–99%"",
+      ""switching_frequency_kHz"": ""typ. 2–16 kHz"",
+      ""control_loop_response_ms"": ""current loops: tens of ms; power/voltage loops: hundreds of ms""
+    },
+    ""physical_location"": ""Nacelle or converter room (tower/base) depending on machine design; cooling: air- or liquid-cooled"",
+    ""example_knowledge_graph_signals"": [
+      {""id"": ""PCS.v_meas_A"", ""type"": ""voltage"", ""unit"": ""V""},
+      {""id"": ""PCS.i_meas_A"", ""type"": ""current"", ""unit"": ""A""},
+      {""id"": ""PCS.P_out"", ""type"": ""power"", ""unit"": ""kW""},
+      {""id"": ""PCS.Q_out"", ""type"": ""reactive_power"", ""unit"": ""kVar""},
+      {""id"": ""PCS.mode"", ""type"": ""enum"", ""values"": [""MPPT"", ""V_control"", ""Q_control"", ""idle"", ""fault""]}
+    ]
+  }
+}"
+What are different fault events in the wind turbine affecting the PCS functional group?,"1. p: alarm_no=909
+2. p: description=Sub Pitch Priv Critical Error has occurred more than 3 times in 86400 Seconds, alarm_no=902
+3. p: description=PitchBladeAtFineLimitSwitch23, alarm_no=903
+4. p: alarm_no=923
+5. p: alarm_no=920","Fault events (affecting PCS functional group):
+- Alarm 902 — ""Sub Pitch Priv Critical Error has occurred more than 3 times in 86400 Seconds""
+- Alarm 903 — ""PitchBladeAtFineLimitSwitch23""
+- Alarm 909 — (no description provided)
+- Alarm 920 — (no description provided)
+- Alarm 923 — (no description provided)"
+What is wind turbine functional group number for MVTR?,n.fno: 6,6
+Show all details for wind turbine MVTR functional group,n: MVTR,"{
+  ""id"": ""MVTR"",
+  ""name"": ""Medium Voltage Transformer (MV Transformer)"",
+  ""category"": ""Electrical / Power Conversion"",
+  ""short_description"": ""Transformer that steps generator/convertor output to medium-voltage grid level and provides isolation, voltage regulation and protection interfaces."",
+  ""primary_function"": ""Step-up (or step-down) of electrical voltage between turbine low-voltage/generator system and medium-voltage collection/grid; isolation, voltage regulation, short‑circuit impedance contribution."",
+  ""typical_location"": ""Nacelle or external pad/transformer platform (depends on turbine design and rating)."",
+  ""typical_ratings_and_parameters"": {
+    ""power_rating"": ""hundreds kVA to several MVA (typical 500 kVA–5 MVA for onshore multi-MW turbines)"",
+    ""primary_voltage"": ""~400–1,000 V (generator/convertor side; often 690 V)"",
+    ""secondary_voltage"": ""3–36 kV (commonly 6–34.5 kV depending on farm/grid)"",
+    ""frequency"": ""50/60 Hz"",
+    ""cooling"": ""ONAN / ONAF / OFAF (oil natural/forced), sometimes dry-type (air-cooled) for smaller units"",
+    ""tap_changer"": ""On-load or off-load tap-changer may be present for voltage regulation""
+  },
+  ""components"": [
+    ""Magnetic core and windings (primary/secondary/tertiary if present)"",
+    ""Conservator/oil tank and radiators/cooling fans (oil-cooled units)"",
+    ""Bushings and HV/LV terminals"",
+    ""On-load/off-load tap changer (if fitted)"",
+    ""Breather, oil-level and temperature sensors"",
+    ""Pressure relief valve, Buchholz relay (oil-filled units)""
+  ],
+  ""inputs"": [
+    ""Electrical power from generator/convertor (LV side)"",
+    ""Control signals for tap-changer and protective devices""
+  ],
+  ""outputs"": [
+    ""Medium-voltage power to turbine MV switchgear / collector network"",
+    ""Status and sensor data (temperature, oil level, alarms)""
+  ],
+  ""sensors_and_monitoring"": [
+    ""Winding and oil temperature sensors (RTDs / thermocouples)"",
+    ""Oil level sensor"",
+    ""Dissolved gas analysis (DGA) sampling port or online DGA"",
+    ""Partial discharge monitoring (optional)"",
+    ""Pressure/Buchholz relay"",
+    ""Tap-changer position/status and motor current""
+  ],
+  ""typical_failure_modes"": [
+    ""Insulation degradation (winding insulation or oil degradation)"",
+    ""Winding short-circuit or turn-to-turn fault"",
+    ""Overheating due to cooling failure or overload"",
+    ""Oil leakage and contamination"",
+    ""Tap-changer contact wear or failure"",
+    ""Mechanical damage from vibration or lightning/overvoltages""
+  ],
+  ""maintenance_and_test_tasks"": {
+    ""routine"": [
+      ""Visual inspection (gaskets, bushings, radiators, mounts)"",
+      ""Temperature and oil level checks (operational monitoring)"",
+      ""Thermal imaging of bushings and connections"",
+      ""Tap-changer inspection/maintenance per hours/cycles""
+    ],
+    ""periodic"": [
+      ""Oil sampling and laboratory DGA, moisture and dielectric strength tests (e.g., annually or as risk-based)"",
+      ""Insulation resistance (megger) tests during outages"",
+      ""Turns ratio and winding resistance checks"",
+      ""Functional test of protection devices and Buchholz relay""
+    ],
+    ""major"": [
+      ""Overhaul or oil replacement if contamination/aging detected"",
+      ""Rewinding or replacement if major faults detected""
+    ]
+  },
+  ""recommended_inspection_intervals"": {
+    ""visual_daily_or_weekly"": ""Operational checks and alarm monitoring"",
+    ""thermal_imaging"": ""Annually or after major events"",
+    ""oil_sampling/DGA"": ""Annually or based on risk/operating hours"",
+    ""tap_changer_maintenance"": ""Manufacturer schedule — typically every few thousand operations/years""
+  },
+  ""spare_parts_and_consumables"": [
+    ""Replacement bushings"",
+    ""Tap-changer contacts and drives"",
+    ""Gaskets and seals"",
+    ""Cooling fans or radiator modules"",
+    ""Transformer oil (for topping up or replacement)"",
+    ""Pressure relief and safety devices""
+  ],
+  ""safety_and_environmental_considerations"": [
+    ""High-voltage safety procedures and lockout/tagout"",
+    ""Handling and disposal of mineral oil (or PCBs if legacy units) per regulation"",
+    ""Fire protection and bunding for oil-filled units"",
+    ""Earthing and lightning protection""
+  ],
+  ""interfaces_and_relations"": {
+    ""connected_to"": [
+      ""Generator / Power electronic converter (LV side)"",
+      ""Medium-voltage switchgear (circuit breaker, isolators)"",
+      ""Collection grid / Onshore substation"",
+      ""Control system (SCADA / turbine controller)"",
+      ""Cooling system (fans, radiators) if present""
+    ],
+    ""dependent_on"": [
+      ""Transformer protection relays, MV protection coordination"",
+      ""Proper grounding and surge protection""
+    ]
+  },
+  ""standards_and_guidelines"": [
+    ""IEC 60076 (Power transformers)"",
+    ""IEC 60034 / IEC 61400 (interface with generators/turbine systems)"",
+    ""Local grid codes for connection and protection""
+  ],
+  ""diagnostics_and_key_performance_indicators"": {
+    ""KPI"": [
+      ""Oil DGA trends (CO, H2, C2H4, etc.)"",
+      ""Winding temperature and hot-spot temperature"",
+      ""Leak rate / oil level trend"",
+      ""Tap-changer operation count and condition"",
+      ""Partial discharge levels (if monitored)""
+    ],
+    ""recommended_diagnostics"": [
+      ""Online DGA where critical"",
+      ""Periodic PD and acoustic emission testing for early fault detection"",
+      ""Electrical ratio and insulation tests after major events""
+    ]
+  },
+  ""typical_lifetime_and_replacement_criteria"": {
+    ""expected_service_life"": ""20–40 years depending on type, loading and maintenance"",
+    ""replacement_triggers"": [
+      ""Irreversible DGA indicators or major winding fault"",
+      ""Repeated oil contamination or leakage"",
+      ""Economic decision based on repair cost vs replacement""
+    ]
+  }
+}"
+What are different fault events in the wind turbine affecting the MVTR functional group?,p: alarm_no=922,"Possible fault events that can affect the MVTR (medium‑voltage transformer/transformer‑related) functional group in a wind turbine:
+
+- Transformer short‑circuit / overcurrent (internal or external grid short)  
+- Earth/ground fault on MV/LV side or neutral  
+- Overvoltage / undervoltage (including voltage dips/sags from the grid)  
+- Phase imbalance / loss of phase  
+- Thermal overload / overtemperature of windings or oil  
+- Cooling system failure (fans, radiators, pumps) causing overheating  
+- Tap‑changer malfunction or incorrect tap position  
+- Insulation breakdown / partial discharge / dielectric failure  
+- Bushing failure or flashover  
+- Lightning strike / lightning‑induced surge  
+- Surge arrester failure  
+- Oil leak, low oil level or oil contamination (moisture)  
+- Buchholz/pressure‑relay trip / pressure relief operation (internal fault indication)  
+- Winding deformation / shorted turns / internal arcing  
+- Protection relay or communication failure (incorrect trips/isolation)  
+- Fire or mechanical damage (impact, vibration)
+
+If you want, I can map these to typical alarm codes or recommended diagnostic/mitigation actions."
+What is wind turbine functional group number for Yaw Brake?,n.fno: 7,7
+Show all details for wind turbine Yaw Brake functional group,n: Yaw Brake,"{
+  ""id"": ""Yaw Brake"",
+  ""name"": ""Yaw Brake"",
+  ""description"": ""Brake subsystem that applies and holds torque between nacelle and tower (yaw system) to stop or lock nacelle rotation for parking, maintenance, emergency stopping and to assist yaw control."",
+  ""primaryFunctions"": [
+    ""Hold nacelle in fixed yaw position (parking/standstill)"",
+    ""Assist yaw control by damping/yaw locking during turbine operation"",
+    ""Provide emergency locking when commanded or on fault""
+  ],
+  ""majorComponents"": [
+    ""Brake caliper or disc assembly (mechanical)"",
+    ""Actuator (hydraulic cylinder or electric motor / screw actuator)"",
+    ""Brake pads / friction elements and mounting plates"",
+    ""Hydraulic power unit or electric power supply and valves (if hydraulic)"",
+    ""Load/torque transfer interface to yaw ring (bolted mount)"",
+    ""Sensors and safety interlocks""
+  ],
+  ""inputs"": [
+    ""Brake engage/disengage command (from yaw controller / SCADA)"",
+    ""Hydraulic pressure or electrical power"",
+    ""Nacelle yaw position / speed, yaw drive torque""
+  ],
+  ""outputs"": [
+    ""Applied braking torque / clamping force"",
+    ""Status signals (engaged, disengaged, fault)"",
+    ""Brake temperature and wear state (via sensors)""
+  ],
+  ""sensors_and_feedback"": [
+    ""Brake pressure sensor (hydraulic)"",
+    ""Actuator position or travel sensor"",
+    ""Pad / disc temperature sensor"",
+    ""Pad wear sensor or thickness inspection points"",
+    ""Brake engaged/discrete limit switches""
+  ],
+  ""actuators"": [
+    ""Hydraulic cylinder with control valve(s)"",
+    ""Electric actuator or servo (for some designs)"",
+    ""Spring-applied / hydraulically-released or vice versa (design dependent)""
+  ],
+  ""control_signals"": [
+    ""ENGAGE / RELEASE command"",
+    ""Emergency stop command (hard interlock)"",
+    ""Status/fault reporting to yaw controller / PLC / SCADA""
+  ],
+  ""operational_states"": [
+    ""Released (free yaw during active yawing)"",
+    ""Engaged (locked / holding)"",
+    ""Damping/partially engaged (controlled slip or torque limit)"",
+    ""Fault (failed to engage/release, leak, overtemp)""
+  ],
+  ""common_failure_modes"": [
+    ""Stuck engaged (mechanical seizure, corrosion)"",
+    ""Unable to engage (hydraulic leak, loss of pressure, actuator failure)"",
+    ""Excessive pad wear or glazing"",
+    ""Overheating or thermal degradation of pads"",
+    ""Hydraulic contamination or seal failure"",
+    ""Misalignment or mounting bolt loosening"",
+    ""Sensor failures (false engaged/disengaged signals)""
+  ],
+  ""health_indicators_and_kpis"": [
+    ""Brake engagement time and response latency"",
+    ""Applied brake torque vs commanded torque"",
+    ""Hydraulic pressure when engaged"",
+    ""Pad wear / remaining thickness"",
+    ""Brake surface temperature and temperature rise on engagement"",
+    ""Leak rate and hydraulic fluid condition"",
+    ""Number of emergency engagements / unusual cycles""
+  ],
+  ""diagnostics_and_tests"": [
+    ""Functional ENGAGE/RELEASE command check with pressure/force verification"",
+    ""Torque/holding test (verify holding capacity at defined yaw torque)"",
+    ""Pad thickness measurement and visual inspection"",
+    ""Hydraulic pressure decay/leak test"",
+    ""Temperature rise test after controlled engagement"",
+    ""Sensor continuity and limit switch verification""
+  ],
+  ""maintenance_recommendations"": [
+    ""Periodic inspection of pads, disc surfaces and mounting bolts (per OEM schedule)"",
+    ""Replace friction pads when thickness below OEM limit or after glazing/damage"",
+    ""Check and service hydraulic system: fluid level, contamination, seals and hoses"",
+    ""Exercise brake (engage/release cycles) to prevent seizure according to service intervals"",
+    ""Verify and calibrate sensors and limit switches"",
+    ""Record cycles and emergency uses; perform additional inspection after emergency locks""
+  ],
+  ""safety_and_hazards"": [
+    ""Failure to engage can prevent safe parking or maintenance and allow uncontrolled yaw"",
+    ""Stuck-engaged brake can prevent normal yawing, cause structural loads and accelerated wear elsewhere"",
+    ""Overtemperature of pads can produce smoke/fire risk and reduced braking effectiveness"",
+    ""Hydraulic leaks create slip and fire/environment risks""
+  ],
+  ""interdependencies"": [
+    ""Yaw drive (motors/gearboxes) — shares loads and must be coordinated"",
+    ""Yaw controller and PLC/SCADA — issues in control logic affect brake behavior"",
+    ""Yaw bearing/ring/stator — brake transmits loads into these structures"",
+    ""Brake parking and rotor brakes / blade pitch systems for safe maintenance sequencing""
+  ],
+  ""typical_specification_notes"": ""Design parameters (holding torque, pad type, hydraulic pressure) vary by turbine size and OEM. Holding torques range widely and are specified per machine; consult OEM documentation for exact values."",
+  ""standards_and_references"": [
+    ""IEC 61400 series (wind turbine design and safety practices)"",
+    ""Manufacturer OEM maintenance manuals and torque/inspection specifications""
+  ]
+}"
+What are different fault events in the wind turbine affecting the Yaw Brake functional group?,"1. p: alarm_no=906
+2. p: alarm_no=924","Concise list of fault events that can affect the Yaw Brake functional group
+
+- Hydraulic system faults: low brake pressure, pump failure, leaks, contaminated fluid, valve/solenoid faults.  
+- Actuator/servo faults: actuator stuck, motor/servo drive failure, jammed piston or linkage.  
+- Mechanical wear/damage: worn or glazed brake pads, damaged discs/calipers, seized caliper, loose mounting hardware.  
+- Engagement/control faults: brake fails to engage or release, control-command loss, software/PLC logic fault.  
+- Sensor/feedback faults: faulty brake-position, pressure, or temperature sensors (wrong/no feedback).  
+- Electrical faults: power supply loss, wiring/connector faults, relay/contact failure in brake circuit.  
+- Thermal faults: overheating / excessive brake temperature, thermal degradation of pads or seals.  
+- Parking/emergency brake faults: parking brake cannot lock or cannot release during emergency/park.  
+- Interaction/structural faults: excessive yaw bearing friction or misalignment causing brake slipping or overload.  
+- Test/maintenance & interlock faults: failed brake tests, missing/overdue maintenance, safety-interlock trips (over‑torque, extreme yaw misalignment).
+
+Related KG alarms (from your JSON): 906, 924 — if you want, give the alarm definitions and I’ll map each to the relevant fault type(s)."
+What is wind turbine functional group number for Hydraulic System?,"1. n.fno: 8
+2. n.fno: None",8
+What is wind turbine functional group number for Yaw?,n.fno: 9,9
+Show all details for wind turbine Yaw functional group,n: Yaw,"Summary — Yaw functional group (wind turbine)
+
+Overview / Purpose
+- Keeps the nacelle/rotor oriented into the wind direction (maximize power, reduce asymmetric loads).
+- Executes yawing (rotation about tower axis) and locks nacelle when required.
+
+Main components
+- Yaw drive (electric/hydraulic motor(s) + gearbox(s))
+- Yaw bearing (slewing ring with race, rollers/ball elements)
+- Yaw brake or yaw lock (hydraulic or mechanical)
+- Nacelle orientation sensor(s) (absolute encoder/GPS/compass)
+- Wind direction sensor(s) (wind vane or lidar for advanced control)
+- Limit/home switches, emergency release mechanism
+- Structural interface: yaw ring flange, bolts, torque transfer elements
+- Control electronics (yaw PLC/drive, safety interlocks)
+- Cabling and slip rings (if required for rotor/nacelle electrical continuity)
+
+Functions / Behavior
+- Measure wind direction and nacelle heading.
+- Compute yaw error and command yaw drive to reduce error within set tolerance.
+- Execute continuous small adjustments (micro-yaw) and larger repositioning (yaw step).
+- Engage yaw brake/lock for parked or storm conditions and during maintenance.
+- Provide position, status and alarms to main turbine controller/SCADA.
+
+Inputs (signals)
+- Wind direction (wind vane / lidar)
+- Nacelle heading (absolute encoder)
+- Rotor/generator speed and power (for coordination)
+- Turbine control mode (operational/park/maintenance)
+- Wind speed (for locking/storm logic)
+- Safety/interlock signals (tower sensors, overspeed, grid loss)
+
+Outputs (signals / data)
+- Nacelle heading, yaw error, commanded yaw position/speed
+- Yaw motor current/torque, gearbox status, brake status
+- Alarms: stuck, over-torque, encoder fault, bearing temp
+- Metrics: number of yaw moves, accumulated yaw angle, alignment accuracy
+
+Sensors & Actuators (typical)
+- Actuators: yaw motors (usually geared electric motors) ± gearbox, hydraulic motors in some designs; yaw brakes/clutches
+- Sensors: absolute rotary encoder on yaw bearing, wind vane, limit switches, motor current sensors, temperature sensors on bearing and motors, vibration sensors (optional)
+
+Control parameters & setpoints
+- Yaw alignment tolerance (typical 1°–5°)
+- Yaw move deadband and minimum move angle
+- Maximum yaw speed and acceleration
+- Brake holding torque and release thresholds
+- Stall/park yaw position and safe-lock conditions
+- Anti-windlock logic, backlash/torque compensation
+
+Performance indicators / diagnostics
+- Mean yaw error (deg)
+- % time within yaw tolerance
+- Yaw moves per day / lifetime
+- Peak yaw torque events
+- Bearing temperature trend and vibration levels
+- Motor current spikes and drive faults
+
+Common failure modes & causes
+- Excessive bearing wear — poor lubrication, contamination, over-torque cycles
+- Yaw motor/gearbox failure — overheating, lubrication failure, mechanical overload
+- Encoder/position sensor faults — wiring, contamination, electrical failure
+- Brake failure (won’t hold/release) — hydraulic leak, actuator wear
+- Jamming/stick-slip — corrosion, debris, bolt loosening
+- Excessive backlash — worn gears, loose bolts
+Consequences: increased yaw error → reduced power capture, asymmetric loads → fatigue damage, possible nacelle/tower structural damage, extended downtime.
+
+Maintenance & inspection (typical)
+- Visual/functional checks: quarterly to yearly (manufacturer-dependent)
+- Lubrication of yaw bearing and gearbox: per OEM schedule (often 6–24 months)
+- Torque check on structural bolts: annually or after heavy events
+- Brake system inspection: annually
+- Encoder and cabling checks: annually
+- Vibration and temperature trending: continuous monitoring where available
+- Major overhaul or bearing replacement: condition-based; often 10–20 years depending on usage
+
+Safety & operational constraints
+- Lock-out/tag-out procedures for maintenance with mechanical lock or brake engaged
+- Do not yaw into storm park position when uncontrolled wind gusts exceed design limits
+- Limit yaw motion during nacelle maintenance personnel entry
+- Emergency release/manual yaw capability for maintenance/evacuation as required
+
+Interactions with other functional groups
+- Rotor/pitch: coordinate to avoid excessive yaw torque during high aerodynamic loads
+- Generator/controller: prevent yaw moves during critical grid events or high torque transients
+- Braking/park systems: coordinate for safe parking and maintenance
+- SCADA/control: report status, alarms, and accept setpoints
+
+Data to monitor for predictive maintenance
+- Yaw bearing temperature and trend
+- Motor current vs commanded torque
+- Number and magnitude of yaw moves
+- Vibration spectra of bearing/gearbox
+- Encoder health (step consistency, missing ticks)
+- Brake actuation time and pressure (if hydraulic)
+
+Relevant metrics & thresholds (examples)
+- Alignment tolerance: 1°–5° nominal
+- Max yaw speed: design-specific (e.g., 0.3–1.5°/s)
+- Bearing temp alarm: above ambient +X°C (OEM-specific), track trend rather than absolute alone
+- Motor current max: per motor rating; repeated peaks indicate problems
+
+Standards & best practices (examples)
+- Follow OEM maintenance manual and torque/grease specs
+- Use condition-based monitoring for critical bearings
+- Adhere to local safety and lifting standards during major repairs
+- Record maintenance, alarms, and yaw move logs in SCADA for analysis
+
+Concise troubleshooting checklist
+- If yaw won’t move: check encoder & position feedback, motor power and drive faults, brake engaged, safety interlocks
+- If excessive torque/current: check for wind speed overload, rotor misalignment, bearing seizure, gearbox damage
+- If high bearing temp/vibration: inspect lubrication, contamination, structural bolts, and consider bearing replacement
+
+If you want, I can:
+- produce a one-page checklist for on-site technicians,
+- produce a JSON schema of the Yaw node for your KG (fields and example values),
+- or map typical SCADA telemetry tags for a Yaw system. Which would you prefer?"
+What are different fault events in the wind turbine affecting the Yaw functional group?,"1. p: description=(DEMOTED) Yaw Brake 2 Under Pressure Full Brake, alarm_no=901
+2. p: alarm_no=906
+3. p: alarm_no=908
+4. p: alarm_no=918
+5. p: alarm_no=914
+6. p: alarm_no=924","From the KG_JSON you provided:
+- 901 — (DEMOTED) ""Yaw Brake 2 Under Pressure Full Brake""
+- 906, 908, 914, 918, 924 — alarm IDs present but no descriptions supplied.
+
+I can’t reliably name those five alarms without their descriptions. If you want a complete mapping, please supply the descriptions or the full KG entries for those alarm numbers.
+
+Common fault events that typically affect the Yaw functional group (useful if those alarms relate to yaw) — concise list:
+- Yaw brake pressure low / brake not engaging
+- Yaw brake stuck / mechanically seized
+- Yaw drive/motor failure (electrical or mechanical)
+- Yaw gearbox or gear tooth damage/backlash
+- Yaw bearing wear or seizure
+- Yaw position sensor (encoder) failure or wrong position feedback
+- Yaw controller / communication fault
+- Yaw overspeed or uncontrolled yawing
+- Hydraulic system leaks (for hydraulic yaw/brake systems)
+
+If you provide descriptions for 906, 908, 914, 918, 924 I’ll map each alarm to the corresponding yaw fault event."
+What is wind turbine functional group number for Wind Condition Alarms?,n.fno: 10,10
+Show all details for wind turbine Wind Condition Alarms functional group,n: Wind Condition Alarms,"Below are all details for the Wind Condition Alarms functional group for a wind turbine — concise, complete, and ready to map to a KG or alarm table.
+
+Functional group metadata
+- Name: Wind Condition Alarms
+- ID: wind_condition_alarms (use site-specific ID if required)
+- Purpose: Detect and report wind-related conditions that require operator attention or automatic protective action to protect turbine, optimize operation, or ensure safety.
+- Standards / references: IEC 61400 family (site/turbine-specific), OEM alarm definitions
+- Logging/retention: timestamped events, parameters, and state changes stored per site policy (typ. multi-year for incident review)
+- Notification channels: SCADA/HMI, SMS/Email, operations dashboard, automatic plant control
+- Priority/dispatch: alarms prioritized (Critical > Major > Minor/Warning); Critical triggers automatic protective actions
+
+Common alarms (each entry = alarm name, brief description, trigger, severity, primary sensor/data, automatic action, operator action, clear condition, notes)
+
+1) High Wind Speed — Cut-out
+- Description: Wind speed exceeds safe operational limit; turbine must stop to avoid damage.
+- Typical trigger: measured wind speed >= cut-out threshold (site/turbine-specific, commonly ~25 m/s)
+- Severity: Critical
+- Primary sensor: anemometer(s) (hub/nacelle/ground)
+- Automatic action: initiate shutdown; feather blades; apply brakes; park nacelle
+- Operator action: confirm shutdown, inspect, review wind forecast
+- Clear condition: wind speed drops below restart threshold and manual/automatic restart criteria satisfied
+- Notes: Multiple anemometers and plausibility checks recommended to avoid false trips.
+
+2) High Wind Gust / Extreme Gust
+- Description: Short-duration extreme gust(s) exceed gust threshold or exceed structural/generator limits.
+- Typical trigger: instantaneous gust > gust limit or acceleration spikes beyond threshold
+- Severity: Major to Critical (depending on magnitude)
+- Primary sensor: high-frequency anemometer, nacelle accelerometers
+- Automatic action: fast pitch to feather, emergency stop if required
+- Operator action: review gust event, inspect turbine for stress/damage
+- Clear condition: gusts subside and sensors stabilize
+- Notes: Include event waveform capture for post-analysis.
+
+3) Excessive Turbulence / Turbulence Intensity
+- Description: High turbulence intensity may cause fatigue-loading concerns or operational derating.
+- Trigger: turbulence intensity (std dev of wind / mean wind) above threshold for defined averaging period
+- Severity: Warning to Major
+- Primary sensor: anemometer arrays, lidar (if available)
+- Automatic action: derate generation, adjust control gains, issue alert
+- Operator action: monitor fatigue, consider temporary derate or inspection
+- Clear condition: turbulence intensity returns below threshold for defined period
+
+4) Wind Shear / Extreme Vertical/Horizontal Shear
+- Description: Rapid change of wind speed with height or across rotor causing asymmetric loading.
+- Trigger: shear index above threshold or rapid change between measurement heights
+- Severity: Major
+- Primary sensor: multi-height anemometry, lidar
+- Automatic action: derate or stop depending on severity
+- Operator action: analyze loading, schedule inspection if repeated
+- Clear condition: shear normalizes
+
+5) Wind Direction Misalignment / Yaw Error
+- Description: Yaw error beyond permitted tolerance causing generator inefficiency or loading.
+- Trigger: yaw error > threshold (e.g., >10°) for defined time
+- Severity: Warning to Major
+- Primary sensor: wind vane / nacelle direction sensor / yaw encoder
+- Automatic action: initiate yaw repositioning (if possible)
+- Operator action: verify yaw drive health, correct alignment
+- Clear condition: yaw error reduced below threshold and stable
+- Notes: Distinguish sensor fault vs true misalignment.
+
+6) Anemometer Fault / Wind Sensor Fault
+- Description: Loss, implausible values, or discrepancy among wind sensors.
+- Trigger: missing data, stuck sensor, sensor disagreement beyond plausibility limits
+- Severity: Warning (escalate to Major if persists)
+- Primary sensor: anemometer(s), wind vane
+- Automatic action: switch to redundant sensor or fallback algorithm; possible reduced operation
+- Operator action: inspect/replace sensor, validate backup sensors
+- Clear condition: sensor returns valid readings or replaced
+
+7) Icing Conditions / Icing Alarm
+- Description: Ambient conditions conducive to blade icing (temperature/humidity/wetness) or detected ice on blades.
+- Trigger: ambient temperature within icing band + humidity/wetness, ice-detection system positive, or rotor imbalance indicating ice
+- Severity: Major
+- Primary sensor: temperature, humidity, ice-detection, blade vibration, imbalance sensors
+- Automatic action: apply de-icing/heating (if available), derate, or stop/park turbine
+- Operator action: initiate de-icing procedures, inspect blades
+- Clear condition: ice cleared or conditions return safe per procedures
+
+8) Extreme Wind Direction Change / Rapid Direction Shift
+- Description: Fast change in wind direction causing transient loads.
+- Trigger: direction change rate above threshold (deg/s)
+- Severity: Warning to Major
+- Primary sensor: wind vane, lidar
+- Automatic action: hold yaw control strategy or damp yaw movement to reduce loads
+- Operator action: monitor for repeated events
+- Clear condition: direction change rate returns to acceptable levels
+
+9) Low Wind Speed — Cut-in / Stopped for Low Wind
+- Description: Wind below operational cut-in; turbine stops/does not produce power.
+- Trigger: wind speed < cut-in threshold (site-specific, commonly ~3–4 m/s)
+- Severity: Informational/Warning
+- Primary sensor: anemometer
+- Automatic action: turbine remains stopped or parking mode
+- Operator action: none typically; monitor forecast
+- Clear condition: wind speed exceeds cut-in with stable conditions
+
+10) Wind Measurement Discrepancy Between Sensors
+- Description: Significant disagreement between multiple wind measurements (anemometer vs lidar vs SCADA).
+- Trigger: sensor pairwise differences exceed plausibility limits for defined time
+- Severity: Warning
+- Primary sensor: all wind sensors
+- Automatic action: select most reliable sensor per voting logic; flag for maintenance
+- Operator action: inspect sensors/calibration
+- Clear condition: agreement restored or faulty sensor removed/replaced
+
+Alarm fields recommended for KG entries (per alarm)
+- alarm_id (unique)
+- name
+- description
+- severity (Critical/Major/Minor/Info)
+- trigger_condition (logical expression, thresholds, averaging time)
+- sensors (list with IDs and types)
+- measured_fields (wind_speed, gust, direction, turbulence_intensity, temperature, humidity, accelerations, imbalance)
+- auto_actions (stop, derate, pitch, yaw, switch sensor)
+- operator_actions (inspect, reset, replace sensor, review log)
+- clear_condition (criteria to auto-clear or require manual clear)
+- latching (boolean — whether persists until manual reset)
+- logging (event data to store: timestamps, sensor snapshots, pre/post state)
+- notification_channels (SCADA/HMI/email/SMS)
+- related_standards (IEC ref)
+- notes (site/turbine-specific details)
+
+Implementation notes (concise)
+- Thresholds are turbine- and site-specific — include configurable parameters in KG.
+- Use sensor voting and plausibility checks to minimize false trips.
+- Capture short high-frequency samples for gust events and store them for post-mortem analysis.
+- Mark alarms as auto-clearing or latched per safety policy.
+- Include links in KG from each alarm to procedures, contact lists, and maintenance tasks.
+
+If you want, I can export this as a KG_JSON schema with concrete example alarm entries and field values tuned to a specific turbine model or site."
+What are different fault events in the wind turbine affecting the Wind Condition Alarms functional group?,"1. p: alarm_no=912
+2. p: alarm_no=926","Here are the fault events that affect the Wind Condition Alarms functional group (concise):
+
+- Alarm 912 — High wind speed / cut-out (overspeed risk → rotor stop / feathering)
+- Alarm 926 — Extreme gust / rapid wind change (protective shutdown or derating)
+- Other wind-related fault events:
+  - Low wind speed (below generation threshold → stop)
+  - Sustained turbulence / high turbulence intensity
+  - Wind shear or sudden directional shifts
+  - Yaw misalignment (wind direction vs. nacelle)
+  - Wake effects (downstream turbulence)
+  - Icing on blades (alters aerodynamic response)
+  - Anemometer or wind‑vane sensor faults/calibration errors
+
+If you want, I can expand any item with typical triggers, actions, or SCADA thresholds."
+What is wind turbine functional group number for Pitch?,n.fno: 11,11
+Show all details for wind turbine Pitch functional group,n: Pitch,"Pitch — wind turbine functional group (concise details)
+
+- Name / scope
+  - Pitch system (blade pitch control): hardware + control that sets blade angle (collective or individual) to control aerodynamic torque, power, loads, startup/shutdown and rotor speed.
+
+- Primary purpose / functions
+  - Regulate rotor speed and generated power (active power control and stall/feathering).
+  - Limit aerodynamic and fatigue loads (load alleviation).
+  - Feather blades for shutdown / safety; fine-positioning during normal operation.
+
+- Key components
+  - Pitch bearings / blade root interface
+  - Pitch actuators (electric pitch drives or hydraulic cylinders)
+  - Actuator gearbox/couplings and seals
+  - Local pitch control electronics / servo drives
+  - Blade angle sensors (encoders or potentiometers)
+  - Limit switches, position feedback loops
+  - Mechanical locks / brakes (for maintenance/safety)
+  - Wiring, slip rings (if present), local CAN/Ethernet interface
+  - Redundant power and control supply where required
+
+- Sensors & measurements (typical)
+  - Blade pitch angle (absolute/relative encoder)
+  - Actuator motor current/torque
+  - Actuator temperature
+  - Hydraulic pressure (if hydraulic)
+  - Vibration/acceleration (blade root/nacelle)
+  - Position-limit/status signals
+  - Wind speed/ direction (from separate sensors, used by controller)
+
+- Actuation types
+  - Electric: brushless DC or synchronous motors with gearboxes and reduction
+  - Hydraulic: pressure actuated cylinders with accumulators and valves
+  - Manual/mechanical locks for maintenance
+
+- Control & logic
+  - Local servo-loop (position control, often with torque/current limiting)
+  - Supervisory pitch controller in turbine controller (power/torque scheduling, feathering commands, load mitigation)
+  - Safety logic: overspeed protection, emergency feather, interlocks with yaw, generator, and brake systems
+  - Communication via CAN, Modbus, IEC 61400-25 compatible telemetry
+
+- Inputs & outputs (functional I/O)
+  - Inputs: commanded pitch (from turbine controller), wind/rotor speed, generator torque, blade angle feedback, safety interlocks
+  - Outputs: actual pitch angle, actuator status, fault alarms, motor current/pressure telemetry
+
+- Performance metrics / typical specs
+  - Pitch range: ~-5° to +90° (model dependent; includes feather)
+  - Positioning accuracy: tenths to hundredths of a degree
+  - Response time: seconds for large-angle moves; milliseconds for small corrections depending on actuator
+  - Torque / power capacity sized for blade length and design loads
+
+- Failure modes & symptoms
+  - Actuator motor or hydraulic failure → inability to move, generator overspeed risk
+  - Pitch bearing wear / play → increased vibration, reduced accuracy, blade-root damage
+  - Encoder/feedback faults → loss of accurate angle measurement, jerky or unsafe movement
+  - Seal/hydraulic leak → pressure loss, slow/no movement
+  - Electrical faults (drive, wiring, slip rings) → intermittent control or faults
+  - Stiction / frozen blades (corrosion/ice) → stuck pitch, emergency shutdown
+
+- Diagnostics & monitoring
+  - Position vs commanded tracking error, current/torque monitoring, temperature and vibration trends
+  - Fault logs, event timestamps, automated limit-check alarms
+  - Periodic functional tests (step response, full-range sweep) and built-in test sequences
+
+- Maintenance & life-cycle
+  - Routine inspections: bearing play, lubricant condition, seal integrity, wiring
+  - Preventive greasing/lubrication schedules; actuator-specific service intervals
+  - Replacement intervals: bearings and actuators based on operating hours, events, or condition-based monitoring
+  - Safe procedures: lockout, blade locks, padlocks on control power for maintenance
+
+- Interfaces with other turbine systems
+  - Turbine supervisory controller (power/feather commands)
+  - Generator control / torque control (coordinated for speed/power)
+  - Yaw and braking systems for integrated safety
+  - SCADA for telemetry, fault reporting, remote commands
+
+- Standards & compliance
+  - Design/verification and load considerations per IEC 61400 series (e.g., IEC 61400-1 for general design, IEC 61400-13 for measurement of mechanical loads)
+  - Functional safety best practices and local regulations for lockout and emergency controls
+
+- Test/commissioning checks
+  - End-to-end command/feedback verification, backlash/play measurement, emergency feather test, redundancy/failure mode tests
+
+If you want, I can expand any single section (components, failure modes, diagnostics or maintenance checklist) into a detailed procedure or checklist."
+Show all details for wind turbine MVTR functional group,n: MVTR,MVTR
+Show specific corrective actions for the wind turbine Generator's WINDING HEATERS,"p.activities: Firstly, it is necessary to disconnect the automatic switch.Then, the resistance connected
+would be released and it would checked that the resistor is not open. If it is open, it must be
+changed.","Firstly, it is necessary to disconnect the automatic switch.Then, the resistance connected
+would be released and it would checked that the resistor is not open. If it is open, it must be
+changed."

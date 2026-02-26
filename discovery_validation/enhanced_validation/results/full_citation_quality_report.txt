@@ -1,0 +1,129 @@
+================================================================================
+ENHANCED CITATION QUALITY REPORT
+================================================================================
+
+Sample Size: 111
+
+CITATION QUALITY DISTRIBUTION:
+  High:   21 ( 18.9%)  [>=2 public sources + direct support]
+  Medium: 85 ( 76.6%)  [>=1 public source OR >=2 total]
+  Low:     5 (  4.5%)  [Only internal or weak citations]
+
+CITATION STATISTICS:
+  Avg citations per discovery:      1.3
+  Avg public sources per discovery:  0.3
+  Public source rate:                26.1%
+
+PER-DISCOVERY BREAKDOWN:
+  [1c6e7492f66f] HIGH   | 2 cites (1 public) | What components are affected by the Anemometer failure fault event in 
+  [178e817b7f0d] MEDIUM | 1 cites (0 public) | What are units for Generator Converter Speed Maximum Value wind turbin
+  [ca464a93581d] MEDIUM | 1 cites (0 public) | What are units for Reactive Power Minimum Valu wind turbine SCADA feat
+  [f66512e127fc] MEDIUM | 1 cites (0 public) | What are units for Wind Vane 1 Direction Maximum Value wind turbine SC
+  [4e66d9ee00be] MEDIUM | 1 cites (0 public) | What are units for Generator Converter Speed Minimum Value wind turbin
+  [c9b00aa20a68] MEDIUM | 1 cites (0 public) | What are units for Wind Vane 1 Direction Standard Deviation wind turbi
+  [0c98c10d3252] MEDIUM | 1 cites (0 public) | What are units for Wind Vane 1 Direction Minimum Value wind turbine SC
+  [2ec1ebf9ddf0] MEDIUM | 1 cites (0 public) | What are units for Generator Converter Speed Mean Value wind turbine S
+  [162de47b4e65] MEDIUM | 1 cites (0 public) | What are units for Grid Voltage Maximum Value wind turbine SCADA featu
+  [a9b7cf81db06] LOW    | 1 cites (0 public) | What is the feature label for Outdoor Temperature Minimum Value wind t
+  [159eaeb4742a] MEDIUM | 1 cites (0 public) | What are units for Grid Voltage Standard Deviation wind turbine SCADA 
+  [848f4cb80250] MEDIUM | 1 cites (0 public) | What are units for Gearbox Bearing 1 Temperature Minimum Value wind tu
+  [55f671d402a0] MEDIUM | 1 cites (0 public) | What are units for Generator Bearing 2 Temperature Maximum Value wind 
+  [a590ab265791] MEDIUM | 1 cites (0 public) | What are units for Generator Bearing 2 Temperature Standard Deviation 
+  [2b6e29f153dd] MEDIUM | 1 cites (0 public) | What are units for Generator Bearing 1 Temperature Maximum Value wind 
+  [82c38afb731e] MEDIUM | 1 cites (0 public) | What are units for Outdoor Temperature Maximum Value wind turbine SCAD
+  [16d8106402be] MEDIUM | 1 cites (0 public) | What are units for Generator Bearing 2 Temperature Minimum Value wind 
+  [dafbdd567494] HIGH   | 2 cites (0 public) | What are units for Wind Speed 2 Standard Deviation wind turbine SCADA 
+  [19bc99f11f7b] MEDIUM | 1 cites (0 public) | What are units for Absolute Wind Direction Minimum Value wind turbine 
+  [70dc543ac4c4] LOW    | 1 cites (0 public) | What is the feature label for Outdoor Temperature Mean Value wind turb
+  [e7ced18449c1] MEDIUM | 1 cites (0 public) | What are units for Outdoor Temperature Minimum Value wind turbine SCAD
+  [5fac79e34732] HIGH   | 2 cites (0 public) | What are units for Wind Speed 2 Mean Value wind turbine SCADA feature
+  [4aa4f693c509] MEDIUM | 1 cites (0 public) | What are units for Grid Voltage Minimum Value wind turbine SCADA featu
+  [8021c9e5d32e] HIGH   | 2 cites (0 public) | What are units for Wind Speed 2 Minimum Value wind turbine SCADA featu
+  [8f100dae2d53] MEDIUM | 1 cites (0 public) | What are units for Grid Voltage Mean Value wind turbine SCADA feature
+  [e4492bc01930] MEDIUM | 1 cites (0 public) | What are units for Nacelle Temperature Maximum Value wind turbine SCAD
+  [372ab5ede866] MEDIUM | 1 cites (0 public) | What are units for Gearbox Oil Sump Temperature Standard Deviation win
+  [60e2472642b2] MEDIUM | 1 cites (0 public) | What are units for Nacelle Angle Maximum Value wind turbine SCADA feat
+  [2b7218f70107] HIGH   | 2 cites (0 public) | What are units for Wind Speed 1 Minimum Value wind turbine SCADA featu
+  [5f8a9be54042] MEDIUM | 1 cites (0 public) | What are units for Rotor Speed Minimum Value wind turbine SCADA featur
+  [1cfabb793eb7] MEDIUM | 1 cites (0 public) | What are units for Absolute Wind Direction Mean Value wind turbine SCA
+  [cdc192caa37f] HIGH   | 2 cites (0 public) | What are units for Average Wind Speed Standard Deviation wind turbine 
+  [9c6caf794c48] MEDIUM | 1 cites (0 public) | What are units for Wind Vane 1 Direction Mean Value wind turbine SCADA
+  [0a1ce77d271b] MEDIUM | 1 cites (0 public) | What are units for Rotor Speed Standard Deviation wind turbine SCADA f
+  [dfe588d66c76] MEDIUM | 1 cites (0 public) | What are units for Nacelle Angle Mean Value wind turbine SCADA feature
+  [e085f8441a22] MEDIUM | 1 cites (0 public) | What are units for Rotor Speed Mean Value wind turbine SCADA feature
+  [2f9ebc73fad2] HIGH   | 2 cites (0 public) | What are units for Average Wind Speed Mean Value wind turbine SCADA fe
+  [2d689cfd77e2] MEDIUM | 1 cites (0 public) | What are units for Rotor Speed Maximum Value wind turbine SCADA featur
+  [818f02b41d3a] MEDIUM | 1 cites (0 public) | What are units for Absolute Wind Direction Standard Deviation wind tur
+  [c4f95c3bc595] MEDIUM | 1 cites (0 public) | What are units for Rotor Bearing Temperature Minimum Value wind turbin
+  [746ada8d1db5] MEDIUM | 1 cites (0 public) | What are units for Absolute Wind Direction Maximum Value wind turbine 
+  [6a478f9ef5bb] MEDIUM | 1 cites (0 public) | What are units for Gearbox Bearing 2 Temperature Mean Value wind turbi
+  [a6478925f0c1] MEDIUM | 1 cites (0 public) | What are units for Generator Inlet Temperature Mean Value wind turbine
+  [be79367d3097] HIGH   | 2 cites (0 public) | What are units for Average Wind Speed Maximum Value wind turbine SCADA
+  [6db7378ad544] MEDIUM | 1 cites (0 public) | What are units for Gearbox Bearing 1 Temperature Maximum Value wind tu
+  [41874436b855] MEDIUM | 1 cites (0 public) | What are units for Rotor Bearing Temperature Mean Value wind turbine S
+  [893b9e18342d] MEDIUM | 1 cites (0 public) | What are units for Generator Converter Speed Standard Deviation wind t
+  [a931516fe9d6] HIGH   | 2 cites (0 public) | What are units for Wind Speed 2 Maximum Value wind turbine SCADA featu
+  [216e6712f83d] HIGH   | 2 cites (0 public) | What are units for Average Wind Speed Minimum Value wind turbine SCADA
+  [c26be7f3beca] HIGH   | 2 cites (0 public) | What are units for Wind Speed 1 Mean Value wind turbine SCADA feature
+  [8259a012af4d] HIGH   | 2 cites (0 public) | What are units for Wind Speed 1 Maximum Value wind turbine SCADA featu
+  [7fb9f98277f1] MEDIUM | 1 cites (0 public) | What are units for Nacelle Temperature Standard Deviation wind turbine
+  [70151f699c73] MEDIUM | 1 cites (0 public) | What are units for Nacelle Angle Minimum Value wind turbine SCADA feat
+  [131b5a74d98d] MEDIUM | 1 cites (0 public) | What are units for Gearbox Bearing 2 Temperature Maximum Value wind tu
+  [ec11fc374343] MEDIUM | 1 cites (0 public) | What are units for Rotor Bearing Temperature Standard Deviation wind t
+  [dc37c4adeca1] MEDIUM | 1 cites (0 public) | What are units for Rotor Bearing Temperature Maximum Value wind turbin
+  [979a46ff388f] MEDIUM | 1 cites (0 public) | What are units for Generator Inlet Temperature Maximum Value wind turb
+  [779a699e9498] MEDIUM | 1 cites (0 public) | What are units for Gearbox Oil Sump Temperature Mean Value wind turbin
+  [c26c36a4f686] MEDIUM | 1 cites (0 public) | What are units for Gearbox Bearing 1 Temperature Mean Value wind turbi
+  [d97a6cc5068c] MEDIUM | 1 cites (0 public) | What are units for Gearbox Oil Sump Temperature Minimum Value  wind tu
+  [c72a35698b05] MEDIUM | 1 cites (0 public) | What are units for Nacelle Angle Standard Deviation wind turbine SCADA
+  [df62f53e9efc] MEDIUM | 1 cites (0 public) | What are units for Gearbox Bearing 1 Temperature Standard Deviation wi
+  [21d0fccb8a25] HIGH   | 2 cites (0 public) | What are units for Wind Speed 1 Standard Deviation wind turbine SCADA 
+  [d721538e305e] MEDIUM | 1 cites (0 public) | What are units for Nacelle Temperature Minimum Value wind turbine SCAD
+  [b51310ae0abc] MEDIUM | 1 cites (0 public) | What are units for Generator Stator Temperature Maximum Value wind tur
+  [d7a09d8c563d] MEDIUM | 1 cites (0 public) | What are units for Generator Inlet Temperature Minimum Value wind turb
+  [15eff7223815] MEDIUM | 1 cites (0 public) | What are units for Generator Stator Temperature Mean Value wind turbin
+  [2000dbdf5ead] MEDIUM | 1 cites (0 public) | What are units for Generator Stator Temperature Minimum Value wind tur
+  [1f93d8810055] MEDIUM | 1 cites (0 public) | What are units for Generator Inlet Temperature Standard Deviation wind
+  [7413f9298bd4] MEDIUM | 1 cites (0 public) | What are units for Nacelle Temperature Mean Value  wind turbine SCADA 
+  [55b21ea66147] MEDIUM | 1 cites (0 public) | What are units for Gearbox Bearing 2 Temperature Standard Deviation wi
+  [08f63000d35f] MEDIUM | 1 cites (0 public) | What are units for Generator Stator Temperature Standard Deviation win
+  [087608035eec] MEDIUM | 1 cites (0 public) | What are units for Grid Frequency Standard Deviation wind turbine SCAD
+  [154945e36b6c] MEDIUM | 1 cites (0 public) | What are units for Grid Frequency Mean Value wind turbine SCADA featur
+  [e2ad29f778b3] MEDIUM | 1 cites (0 public) | What are units for Outdoor Temperature Mean Value wind turbine SCADA f
+  [4ed67da16a80] MEDIUM | 1 cites (0 public) | What are units for Grid Frequency Minimum Value wind turbine SCADA fea
+  [b60945409e68] MEDIUM | 1 cites (0 public) | What are units for Generator Bearing 1 Temperature Minimum Value wind 
+  [e15b64b64370] MEDIUM | 1 cites (0 public) | What are units for Generator Bearing 2 Temperature Mean Value wind tur
+  [c5e9c7539d29] MEDIUM | 1 cites (0 public) | What are units for Gearbox Bearing 2 Temperature Minimum Value wind tu
+  [a014054a5fe0] MEDIUM | 1 cites (0 public) | What are units for Gearbox Oil Sump Temperature Maximum Value   wind t
+  [169c95ac6f95] MEDIUM | 1 cites (0 public) | What are units for Grid Frequency Maximum Value wind turbine SCADA fea
+  [0c296a4f24c3] MEDIUM | 1 cites (0 public) | What are units for Generator Bearing 1 Temperature Mean Value wind tur
+  [6a6a5ba8e63f] MEDIUM | 1 cites (1 public) | What components are affected by the High temperature on bearings (DE o
+  [79f776cc55bc] HIGH   | 2 cites (2 public) | Provide general predictive activities for Power Cabinet of wind turbin
+  [a2bb0db93134] HIGH   | 2 cites (2 public) | Provide general predictive activities for Pitch System of wind turbine
+  [0991474c4726] HIGH   | 2 cites (2 public) | Provide general predictive activities for Transformer of wind turbine
+  [582ac626b02c] HIGH   | 3 cites (3 public) | What are all types of fault events in the wind turbine?
+  [03ce531c20d5] MEDIUM | 1 cites (1 public) | What are general inspection activities for Ground Line & Lightning Pro
+  [8b4090a41457] MEDIUM | 1 cites (1 public) | What are general inspection activities for Foundation & Concrete Secti
+  [f967b34968ad] MEDIUM | 1 cites (1 public) | What components are affected by the High temperature on the hydraulic 
+  [92aa05d1f73e] MEDIUM | 1 cites (1 public) | What are general inspection activities for Generator of the wind turbi
+  [97e8598cbdc8] MEDIUM | 1 cites (1 public) | What fault events are caused by wind turbine SCADA feature number 3?
+  [a163818b7306] HIGH   | 3 cites (3 public) | What are general corrective activities for the Generator subsystem of 
+  [6949e21253cd] MEDIUM | 1 cites (1 public) | What are general inspection activities for Power Cabinet of the wind t
+  [7d735d5dfd8e] MEDIUM | 1 cites (1 public) | What are general corrective activities for the Drive Train subsystem o
+  [69a08387f692] MEDIUM | 2 cites (0 public) | What are all wind turbine alarms and SCADA features related to the VOG
+  [b869f717447d] MEDIUM | 1 cites (1 public) | What components are affected by the Vibration sensor. The vibration se
+  [1c85f526fd15] MEDIUM | 1 cites (1 public) | What components are affected by the Temperature measurement module fai
+  [6603f61e57eb] HIGH   | 3 cites (3 public) | What are general inspection activities for Converter of the wind turbi
+  [5422f1664d79] MEDIUM | 1 cites (1 public) | What are general corrective activities for the Pitch System subsystem 
+  [93b485466fe2] MEDIUM | 2 cites (0 public) | What are all wind turbine alarms and SCADA features related to the Pos
+  [0f01c344a138] LOW    | 1 cites (0 public) | Which wind turbine SCADA features does Possible existence of ice on bl
+  [632eadcbbd7f] MEDIUM | 2 cites (1 public) | What are all wind turbine alarms and SCADA features related to the Tem
+  [2d4c8e223ea6] HIGH   | 3 cites (3 public) | What are general inspection activities for Pitch System of the wind tu
+  [c1ddd341a5e2] MEDIUM | 2 cites (1 public) | Provide general predictive activities for Drive Train of wind turbine
+  [c461e35c1db9] HIGH   | 3 cites (3 public) | What are general inspection activities for Drive Train of the wind tur
+  [0730c97eac2f] MEDIUM | 1 cites (1 public) | What fault events are caused by wind turbine SCADA feature number 31?
+  [a0b716b42fc0] LOW    | 1 cites (0 public) | Which wind turbine SCADA features does IGBT high temperatures fault ev
+  [45753898d451] MEDIUM | 1 cites (1 public) | What components are affected by the Overheating on the transformer win
+  [b40bceab6ffb] LOW    | 1 cites (0 public) | What is the feature label for Outdoor Temperature Maximum Value wind t
+  [b6a64d34c923] MEDIUM | 2 cites (0 public) | What are all wind turbine alarms and SCADA features related to the Ane
+================================================================================

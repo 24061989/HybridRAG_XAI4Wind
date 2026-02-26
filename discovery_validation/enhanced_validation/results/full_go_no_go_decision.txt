@@ -1,0 +1,15 @@
+================================================================================
+GO / NO-GO DECISION
+================================================================================
+
+Criteria:   7-8/10 (70-80%) HIGH citation quality
+Minimum:    5/10  (50%)  HIGH + MEDIUM combined
+
+Results:
+  High Quality:     21/111 (18.9%)
+  Combined (H+M):   106/111 (95.5%)
+
+>>> DECISION: CONDITIONAL GO - Adjust prompt & re-test
+    Combined rate (95%) acceptable but high rate below target.
+    Suggestion: emphasise public sources more in prompt, re-test 5 samples.
+================================================================================
